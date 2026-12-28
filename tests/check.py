@@ -19,7 +19,7 @@ assert '$animation-reels' in (skill / 'agents' / 'openai.yaml').read_text('utf8'
 for p in skill.rglob('*.py'):
     if not {'.venv', 'node_modules', 'models', 'bin'}.intersection(p.parts):
         ast.parse(p.read_text('utf-8-sig'), filename=str(p))
-for p in [repo / 'README.md', repo / 'README.ru.md', skill / 'SKILL.md', *docs.rglob('*.md')]:
+for p in [repo / 'README.md', repo / 'README.ru.md', repo / 'examples/README.md', skill / 'SKILL.md', *docs.rglob('*.md')]:
     raw = p.read_text('utf8')
     for href in re.findall(r'\]\(([^)]+)\)', re.sub(r'\x60{3}.*?\x60{3}', '', raw, flags=re.S)):
         if '://' in href or href.startswith('#'):
@@ -47,16 +47,33 @@ with tempfile.TemporaryDirectory() as tmp:
                 check(name, file)
                 count += 1
     assert count == 26
-scenes = {'airmail': 'roblox', 'bloom': 'kurzgesagt', 'beacon': 'minecraft',
-          'whale': 'minimalistic-graphics'}
-for title, name in scenes.items():
-    folder = repo / 'examples' / title
-    for file in folder.glob('spec*.json'):
-        spec = json.loads(file.read_text('utf8'))
-        template = (folder / spec['template']).read_text('utf8')
-        assert '__SPEC__' in template and '__DURATION__' in template and ('hf-seek' in template or '__timelines.main' in template)
-        check(name, file)
-        video = repo / 'docs' / 'media' / spec['out']
-        assert video.read_bytes()[4:8] == b'ftyp', video
-        assert video.with_suffix('.gif').read_bytes()[:3] == b'GIF'
-print('OK: 15 styles, two languages, 26 guide specs and 4 original scenes.')
+examples = repo / 'examples'
+media = repo / 'docs' / 'media'
+for helper in examples.glob('*.py'):
+    ast.parse(helper.read_text('utf8'), filename=str(helper))
+titles = {'roblox': 'airmail', 'kurzgesagt': 'bloom', 'minecraft': 'beacon',
+          'minimalistic-graphics': 'whale'}
+for name in names:
+    title = titles.get(name, name)
+    folder = examples / title
+    if name in ('stick-figure', 'zach-d-films'):
+        assert (folder / 'shots.js').stat().st_size > 100, name
+    else:
+        assert (folder / 'spec.json').is_file(), folder
+        for file in folder.glob('spec*.json'):
+            spec = json.loads(file.read_text('utf8'))
+            template = (folder / spec['template']).read_text('utf8')
+            assert '__SPEC__' in template and '__DURATION__' in template, file
+            assert 'hf-seek' in template or '__timelines.main' in template, file
+            assert (media / spec['out']).is_file(), file
+            check(name, file)
+    for lang in ('README.md', 'README.ru.md'):
+        stem = 'whale.en' if title == 'whale' and lang == 'README.md' else title
+        page = (repo / lang).read_text('utf8')
+        assert f'](docs/media/{stem}.gif)](docs/media/{stem}.mp4)' in page, (lang, name)
+        assert f'](examples/{title})' in page, (lang, name)
+        with (media / (stem + '.mp4')).open('rb') as video:
+            assert video.read(8)[4:] == b'ftyp', stem
+        with (media / (stem + '.gif')).open('rb') as gif:
+            assert gif.read(3) == b'GIF', stem
+print('OK: 15 styles, two galleries, 26 guide specs and 15 original scenes.')

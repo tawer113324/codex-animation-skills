@@ -1,15 +1,47 @@
 # Animation Reels for Codex
 
-**English** · [Русский](README.ru.md)　 | 　[Install](#install) · [Styles](#styles) · [Example source](examples) · [Skill](skills/animation-reels/SKILL.md)
+**English** · [Русский](README.ru.md)　 | 　[Gallery](#gallery) · [Install](#install) · [Styles](#styles) · [Example source](examples) · [Skill](skills/animation-reels/SKILL.md)
 
 One Codex skill for short 2D and 3D animations. Describe a shot in English or Russian, choose one of 15 styles, and get an MP4 rendered on your machine. The scene, timing and captions stay editable.
 
-| Paper Airlift | Last Light | Cosmic Bloom | Star Whale |
-| :---: | :---: | :---: | :---: |
-| [![A courier rides a paper plane](docs/media/airmail.gif)](docs/media/airmail.mp4) | [![A lighthouse rises out of a rocky island](docs/media/beacon.gif)](docs/media/beacon.mp4) | [![A comet grows into a flower](docs/media/bloom.gif)](docs/media/bloom.mp4) | [![A whale takes shape in the stars](docs/media/whale.en.gif)](docs/media/whale.en.mp4) |
-| [MP4](docs/media/airmail.mp4) · [Scene](examples/airmail) | [MP4](docs/media/beacon.mp4) · [Scene](examples/beacon) | [MP4](docs/media/bloom.mp4) · [Scene](examples/bloom) | [EN](docs/media/whale.en.mp4) · [RU](docs/media/whale.mp4) · [Scene](examples/whale) |
+## Gallery
 
-All four stories and their [soundtracks](examples/music.py) were created for this repository. Open an MP4 for sound and the full 1080 × 1920 image. The previews loop from a key moment.
+Open a preview to watch the 1080 × 1920 MP4 with sound. Each style name links to its guide, and each Scene link opens the editable source. All 15 animations and their scores were created for this collection.
+
+### Game-inspired stories
+
+| [roblox](skills/animation-reels/references/roblox.md) | [ps2](skills/animation-reels/references/ps2.md) | [sims](skills/animation-reels/references/sims.md) |
+| :---: | :---: | :---: |
+| [![Paper Airlift](docs/media/airmail.gif)](docs/media/airmail.mp4) | [![Duck Drift](docs/media/ps2.gif)](docs/media/ps2.mp4) | [![Disco Nap](docs/media/sims.gif)](docs/media/sims.mp4) |
+| **Paper Airlift**<br>[MP4](docs/media/airmail.mp4) · [Scene](examples/airmail) | **Duck Drift**<br>[MP4](docs/media/ps2.mp4) · [Scene](examples/ps2) | **Disco Nap**<br>[MP4](docs/media/sims.mp4) · [Scene](examples/sims) |
+
+### Worlds and landscapes
+
+| [minecraft](skills/animation-reels/references/minecraft.md) | [low-poly](skills/animation-reels/references/low-poly.md) | [anthropic](skills/animation-reels/references/anthropic.md) |
+| :---: | :---: | :---: |
+| [![Last Light](docs/media/beacon.gif)](docs/media/beacon.mp4) | [![Canyon Flight](docs/media/low-poly.gif)](docs/media/low-poly.mp4) | [![Beyond the Horizon](docs/media/anthropic.gif)](docs/media/anthropic.mp4) |
+| **Last Light**<br>[MP4](docs/media/beacon.mp4) · [Scene](examples/beacon) | **Canyon Flight**<br>[MP4](docs/media/low-poly.mp4) · [Scene](examples/low-poly) | **Beyond the Horizon**<br>[MP4](docs/media/anthropic.mp4) · [Scene](examples/anthropic) |
+
+### Maps and objects
+
+| [vox](skills/animation-reels/references/vox.md) | [map-route](skills/animation-reels/references/map-route.md) | [breakdown](skills/animation-reels/references/breakdown.md) |
+| :---: | :---: | :---: |
+| [![Paper Volcano](docs/media/vox.gif)](docs/media/vox.mp4) | [![Night Crossing](docs/media/map-route.gif)](docs/media/map-route.mp4) | [![Inside a Camera](docs/media/breakdown.gif)](docs/media/breakdown.mp4) |
+| **Paper Volcano**<br>[MP4](docs/media/vox.mp4) · [Scene](examples/vox) | **Night Crossing**<br>[MP4](docs/media/map-route.mp4) · [Scene](examples/map-route) | **Inside a Camera**<br>[MP4](docs/media/breakdown.mp4) · [Scene](examples/breakdown) |
+
+### Characters
+
+| [kurzgesagt](skills/animation-reels/references/kurzgesagt.md) | [stick-figure](skills/animation-reels/references/stick-figure.md) | [zach-d-films](skills/animation-reels/references/zach-d-films.md) |
+| :---: | :---: | :---: |
+| [![Cosmic Bloom](docs/media/bloom.gif)](docs/media/bloom.mp4) | [![Breakfast Hat](docs/media/stick-figure.gif)](docs/media/stick-figure.mp4) | [![Through the Lens](docs/media/zach-d-films.gif)](docs/media/zach-d-films.mp4) |
+| **Cosmic Bloom**<br>[MP4](docs/media/bloom.mp4) · [Scene](examples/bloom) | **Breakfast Hat**<br>[MP4](docs/media/stick-figure.mp4) · [Scene](examples/stick-figure) | **Through the Lens**<br>[MP4](docs/media/zach-d-films.mp4) · [Scene](examples/zach-d-films) |
+
+### Lines and data
+
+| [dan-koe](skills/animation-reels/references/dan-koe.md) | [minimalistic-graphics](skills/animation-reels/references/minimalistic-graphics.md) | [graph](skills/animation-reels/references/graph.md) |
+| :---: | :---: | :---: |
+| [![Metamorphosis](docs/media/dan-koe.gif)](docs/media/dan-koe.mp4) | [![Star Whale](docs/media/whale.en.gif)](docs/media/whale.en.mp4) | [![Elevation Profile](docs/media/graph.gif)](docs/media/graph.mp4) |
+| **Metamorphosis**<br>[MP4](docs/media/dan-koe.mp4) · [Scene](examples/dan-koe) | **Star Whale**<br>[MP4](docs/media/whale.en.mp4) · [Scene](examples/whale) | **Elevation Profile**<br>[MP4](docs/media/graph.mp4) · [Scene](examples/graph) |
 
 ## Install
 

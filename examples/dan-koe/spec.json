@@ -1,0 +1,9 @@
+{
+  "template": "scene.html",
+  "depth": 9,
+  "seed": 42,
+  "lines": [
+    "metamorphosis"
+  ],
+  "out": "dan-koe.mp4"
+}

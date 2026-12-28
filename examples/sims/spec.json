@@ -1,0 +1,15 @@
+{
+  "template": "scene.html",
+  "lines": [
+    "♫"
+  ],
+  "needs": [
+    "ϟ",
+    "♫",
+    "♥",
+    "☾"
+  ],
+  "wallpaper": "teal",
+  "shirt": "#ffaf22",
+  "out": "sims.mp4"
+}

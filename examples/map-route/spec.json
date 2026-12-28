@@ -1,0 +1,56 @@
+{
+  "template": "scene.html",
+  "destination": "North Pier",
+  "distance": 3.6,
+  "minutes": 9,
+  "seed": 707,
+  "hold": 0.6,
+  "accent": "#ffee45",
+  "waypoints": [
+    [
+      -4,
+      12
+    ],
+    [
+      -4,
+      8
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      -4
+    ],
+    [
+      -4,
+      -4
+    ],
+    [
+      -4,
+      -8
+    ],
+    [
+      4,
+      -8
+    ],
+    [
+      4,
+      -12
+    ],
+    [
+      0,
+      -12
+    ]
+  ],
+  "out": "map-route.mp4"
+}

@@ -1,0 +1,12 @@
+{
+  "template": "scene.html",
+  "worlds": [
+    "apricot",
+    "frost",
+    "lagoon",
+    "saturn"
+  ],
+  "title": "",
+  "grain": 0.4,
+  "out": "anthropic.mp4"
+}

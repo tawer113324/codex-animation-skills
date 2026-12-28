@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0}
+body,canvas{display:block;overflow:hidden}
+</style>
+
+<canvas id="view" width="1080" height="1920" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-fps="30"></canvas>
+<script type="module">
+
+const spec = __SPEC__;
+const canvas = document.querySelector("canvas");
+const c = canvas.getContext("2d");
+const {sin,cos,PI,pow,abs,sqrt} = Math, TAU = 2*PI;
+const sat = x => Math.max(0,Math.min(x,1));
+const ease = x => sat(x)**2*(3-2*sat(x));
+const mix = (a,b,f) => a+(b-a)*f;
+const rnd = i => { const x=sin(i*129.31+45.1)*32719.1; return x-Math.floor(x); };
+function dot(x,y,r,color) {
+  c.beginPath(); c.arc(x,y,r,0,TAU); c.fillStyle=color; c.fill();
+}
+function line(x,y,u,v,color,w=2) {
+  c.beginPath(); c.moveTo(x,y); c.lineTo(u,v); c.strokeStyle=color; c.lineWidth=w; c.stroke();
+}
+const ink='#fcfcf7', black='#0d0e10';
+const seed=spec.seed, rows=spec.depth+2;
+function wing(t,side,lower) {
+  c.save();
+  const flap=ease((t-2.32)/.5)*(.5+.5*cos((t-3.1)*6));
+  c.scale(side*(.99-.35*flap),1);
+  c.rotate(.05*sin(t*3)+(lower?1.29:0));
+  if(lower)c.scale(.77,.83);
+  c.translate(10,lower?14:0);
+  // A fan of veins. Secondary splits share a junction with the main stem.
+  for(let i=0;i<rows;i++){
+    const u=i/(rows-1), angle=mix(-1.28,-.02,u);
+    const length=lower?265+146*sin(u*PI):410+144*cos((u-.24)*PI)-36*sin(u*PI*2);
+    const phase=t-.21-i*.054-(lower?.41:0);
+    const p=ease(phase/1.35);
+    const xy=(u,a=0)=>[length*u*cos(angle+a+.20*(1-u)),length*u*sin(angle+a+.20*(1-u))];
+    for(let n=0;n<28;n++){
+      const a=n/28*p,b=(n+1)/28*p;
+      if(p>0) line(...xy(a),...xy(b),ink,3.8-2.1*b);
+    }
+    for(let j=0;j<7;j++){
+      const split=.32+j*.084, span=sat((p-split)*4);
+      if(!span)continue;
+      for(let d of [-1,1]){
+        const end=split+span*(.134+.05*rnd(32*i+j+seed));
+        const [x,y]=xy(end,d*span*.048);
+        line(...xy(split),x,y,'#ffffffaa',1.8);
+        dot(x,y,span*(1.6+j*.29),ink);
+      }
+    }
+    const [x,y]=xy(p);
+    if(p)dot(x,y,4.6+1.6*sin(i+t*4),ink);
+    const end=ease((phase-1.11)/.34);
+    if(end){
+      const [x,y]=xy(1.075);
+      dot(x,y,10*end,ink); dot(x,y,6*end,black);
+      for(let j=0;j<3;j++)dot(...xy(1.135+.035*j),end*(3.5-j),ink);
+    }
+  }
+  c.restore();
+}
+function draw(t){
+  c.fillStyle=black;c.fillRect(0,0,1080,1920);
+  c.save();c.translate(540,980+11*cos(t*3));
+  c.lineCap='round';
+  for(let j=0;j<130;j++){
+    const a=TAU*rnd(j),r=180+620*rnd(j+290);
+    dot(r*cos(a),r*sin(a)-22*t,1+1.3*rnd(j+88),'#ffffff55');
+  }
+  const pulse=ease((t-2.09)/1.14);
+  c.globalAlpha=1-pulse;
+  c.beginPath();c.arc(0,0,690*pulse,0,TAU);c.strokeStyle=ink;c.lineWidth=2;c.stroke();
+  c.globalAlpha=1;
+  for(let side of [-1,1]){
+    wing(t,side,true);wing(t,side,false);
+    const a=ease((t-.05)/.93);
+    c.beginPath();c.moveTo(0,-45*a);c.quadraticCurveTo(side*11,-152*a,side*76*a,-179*a);
+    c.lineWidth=3;c.strokeStyle=ink;c.stroke();dot(side*76*a,-179*a,5*a,ink);
+  }
+  for(let i=-3;i<8;i++)dot(0,i*17*ease(t/.45),11-abs(i)*1.02,ink);
+  for(let i=0;i<5;i++){
+    const y=180+50*i;
+    dot(0,y+94,4-i*.64,'#ffffff9a');
+    dot(0,-y-420,4-i*.64,'#ffffff9a');
+  }
+  c.restore();
+}
+window.addEventListener("hf-seek", e => draw(e.detail.time));
+draw(0);
+</script>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0}
+body,canvas{display:block;overflow:hidden}
+</style>
+
+<canvas id="view" width="1080" height="1920" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-fps="30"></canvas>
+<script type="module">
+
+const spec = __SPEC__;
+const canvas = document.querySelector("canvas");
+const c = canvas.getContext("2d");
+const {sin,cos,PI,pow,abs,sqrt} = Math, TAU = 2*PI;
+const sat = x => Math.max(0,Math.min(x,1));
+const ease = x => sat(x)**2*(3-2*sat(x));
+const mix = (a,b,f) => a+(b-a)*f;
+const rnd = i => { const x=sin(i*129.31+45.1)*32719.1; return x-Math.floor(x); };
+function dot(x,y,r,color) {
+  c.beginPath(); c.arc(x,y,r,0,TAU); c.fillStyle=color; c.fill();
+}
+function line(x,y,u,v,color,w=2) {
+  c.beginPath(); c.moveTo(x,y); c.lineTo(u,v); c.strokeStyle=color; c.lineWidth=w; c.stroke();
+}
+const paper='#f8efd9', green='#0b3e39', red='#ef4e25';
+const v=spec.values, peak= Math.ceil(Math.max(...v)/500)*500;
+const X = f=>125+823*f, Y=h=>1330-h/peak*590;
+function height(f){
+  const k=sat(f)*(v.length-1), i=Math.min(Math.floor(k),v.length-2);
+  return mix(v[i],v[i+1],k-i);
+}
+function label(s,x,y,size,color=green,font='Arial',weight=700,align='left'){
+  c.fillStyle=color;c.font=weight+' '+size+'px '+font;c.textAlign=align;c.fillText(s,x,y);
+}
+function draw(t){
+  c.fillStyle=paper;c.fillRect(0,0,1080,1920);
+  const a=ease((t-.05)/3.31), h=height(a);
+  const sunX=196+630*a,sunY=1220-432*a;
+  dot(sunX,sunY,97,'#ffb44d');
+  for(let n=0;n<3;n++){
+    c.beginPath();c.moveTo(0,1920);
+    for(let i=0;i<1081;i+=3){
+      const x=i-22*t*(n+1), ridges=abs(sin(x/181+n*1.6))*102+abs(sin(x/42+n))**2*19;
+      const y=1140+104*n-.29*i+ridges+17*sin(.023*x+n)+6*sin(.14*x)+9*rnd(Math.floor(x/6));
+      c.lineTo(i,y);
+    }
+    c.lineTo(1080,1920);c.fillStyle=['#e8c08f','#caab73','#89a483'][n];c.fill();
+  }
+  c.save();c.globalAlpha=.22;
+  for(let j=0;j<=5;j++){
+    const y=Y(peak*j/5);line(122,y,950,y,green,2);
+  }
+  for(let j=0;j<6;j++)line(X(j/5),Y(peak),X(j/5),1330,green,2);
+  c.restore();
+  const ridge=new Path2D();ridge.moveTo(X(0),Y(v[0]));
+  for(let i=0;i<(v.length-1)*a;i++)ridge.lineTo(X(i/(v.length-1)),Y(v[i]));
+  ridge.lineTo(X(a),Y(h));
+  c.beginPath();c.moveTo(-2,1380);c.bezierCurveTo(320,1250,520,1410,1090,1180);c.lineTo(1090,1920);c.lineTo(-2,1920);c.fillStyle=green;c.fill();
+  const fill=new Path2D(ridge);fill.lineTo(X(a),1330);fill.lineTo(X(0),1330);fill.closePath();
+  const shade=c.createLinearGradient(0,Y(peak),0,1330);
+  shade.addColorStop(0,'#ef4e25dd');shade.addColorStop(1,'#ef4e2511');
+  c.fillStyle=shade;c.fill(fill);
+  c.lineCap=c.lineJoin='round';c.lineWidth=19;c.strokeStyle=paper;c.stroke(ridge);
+  c.lineWidth=10;c.strokeStyle=red;c.stroke(ridge);
+  for(let i=0;i<(v.length-1)*a;i++){
+    const x=X(i/(v.length-1)),y=Y(v[i]);
+    dot(x,y,13,red);dot(x,y,6,paper);
+  }
+  const x=X(a),y=Y(h),pulse=(t*1.8)%1;
+  c.globalAlpha=1-pulse;dot(x,y,26+pulse*55,red);c.globalAlpha=1;
+  dot(x,y,29,paper);dot(x,y,20,red);
+  c.setLineDash([6,13]);line(x,y+34,x,1340,paper,3);c.setLineDash([]);
+  line(125,1340,948,1340,paper,3);
+  for(let j=0;j<6;j++){
+    const x=X(j/5);line(x,1340,x,1358,paper,3);
+    label(spec.labels[j],x,1412,39,paper,'Arial',700,'center');
+  }
+  label('km',948,1482,36,paper,'Arial',500,'right');
+  c.beginPath();c.moveTo(120,390);c.lineTo(168,313);c.lineTo(190,351);c.lineTo(207,329);c.lineTo(245,390);c.fillStyle=red;c.fill();
+  label('ALT',275,390,64);label(spec.label,945,388,39,green,'Arial',700,'right');
+  line(120,425,945,425,green,3);
+  label(String(Math.round(h)),110,646,246);
+  label(spec.suffix,787,645,104,red);
+  for(let i=0;i<12;i++){
+    const y=1580+i*28;c.beginPath();c.moveTo(-1,y);
+    c.bezierCurveTo(290,y-70,680,y+80,1080,y-52);c.lineWidth=2;c.strokeStyle='#ffffff33';c.stroke();
+  }
+}
+window.addEventListener("hf-seek", e => draw(e.detail.time));
+draw(0);
+</script>
+</html>

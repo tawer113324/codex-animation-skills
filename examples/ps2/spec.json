@@ -1,0 +1,11 @@
+{
+  "template": "scene.html",
+  "title": "+ 360°",
+  "sub": "",
+  "prompt": "✕  ↑",
+  "plate": "DUCK",
+  "car": "#ff297b",
+  "cardigan": "#34eedb",
+  "stars": 5,
+  "out": "ps2.mp4"
+}

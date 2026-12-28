@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0}
+html,body,#root,canvas{width:1080px;height:1920px;overflow:hidden;position:relative;display:block}
+canvas{image-rendering:auto}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+</head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-fps="30" data-width="1080" data-height="1920">
+<canvas id="view"></canvas>
+<script type="module">
+import * as T from 'three';
+const spec=__SPEC__, scene=new T.Scene(), TAU=Math.PI*2;
+const {sin,cos,PI}=Math;
+const group=(parent,x=0,y=0,z=0)=>{
+  const g=new T.Group();
+  parent.add(g);
+  g.position.set(x,y,z);
+  return g;
+};
+let seed=spec.seed;
+function random(){ seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296 }
+const mats=new Map(), cube=new T.BoxGeometry();
+function mesh(parent,geo,color,x,y,z,unlit=false) {
+  const key=color+':'+unlit;
+  if (!mats.has(key)) mats.set(key,makeMaterial(color,unlit));
+  const o=new T.Mesh(geo,mats.get(key));
+  parent.add(o); o.position.set(x,y,z);
+  return o;
+}
+function box(parent,c,x,y,z,w,h,d,unlit=false) {
+  const o=mesh(parent,cube,c,x,y,z,unlit);
+  o.scale.set(w,h,d);
+  return o;
+}
+function cyl(parent,c,x,y,z,r,s,h,n=12,unlit=false) {
+  return mesh(parent,new T.CylinderGeometry(r,s,h,n),c,x,y,z,unlit);
+}
+function rod(parent,c,p1,p2,r,unlit=false) {
+  const a=new T.Vector3(...p1), b=new T.Vector3(...p2), pos=a.clone().lerp(b,.5);
+  const o=cyl(parent,c,...pos.toArray(),r,r,a.distanceTo(b),6,unlit);
+  o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),b.sub(a).normalize());
+  return o;
+}
+
+// Night crossing. All distances on this map are illustrative.
+const renderer=new T.WebGLRenderer({canvas:document.querySelector('#view'),antialias:true});
+renderer.setSize(1080,1920,false);
+const camera=new T.PerspectiveCamera(42,9/16,.12,180);
+scene.background=new T.Color(0x07385a);
+scene.fog=new T.Fog(0x082a55,47,83);
+scene.add(new T.HemisphereLight(0xb7ecff,0x886eee,1.3));
+const moon=new T.DirectionalLight(0xc8feff,2.4);
+moon.position.set(6,10,-7); scene.add(moon);
+function makeMaterial(color,unlit) {
+  return unlit ? new T.MeshBasicMaterial({color}) : new T.MeshLambertMaterial({color});
+}
+const city=group(scene), water=0x046184, jetty=0x214169;
+box(city,water,0,-.8,0,120,.5,120,true);
+for(let i=0;i<870;i++){
+  const x=random()*66-33,z=random()*64-32;
+  box(city,random()>.5?0x0b7894:0x108ba8,x,-.54,z,.15+random(),.01,.035,true);
+}
+
+function terrace(x,z,w,d){
+  box(city,jetty,x,-.34,z,w,.73,d);
+  box(city,0x37dbeb,x,-.19,z,w+.03,.07,d+.03,true);
+  box(city,0x445682,x,.025,z,w-.19,.06,d-.19);
+  box(city,0x172b52,x,.058,z,w-.38,.05,d-.38);
+}
+const roads=[-12,0,12];
+for(const x of roads){
+  terrace(x,0,1.28,5.5);
+  for(const s of [-1,1]){
+    box(city,0x79faff,x+s*.59,.116,0,.043,.09,5.4,true);
+    for(const z of [-1.4,1.4]){
+      box(city,0xb6e5f7,x+s*.59,.875,z,.105,1.64,.11);
+      box(city,0xff5581,x+s*.59,1.71,z,.117,.12,.14,true);
+      for(const end of [-1.14,1.14])
+        rod(city,0x8ac9ff,[x+s*.59,1.52,z],[x+s*.59,.14,z+end],.026,true);
+    }
+  }
+}
+
+const roofs=[0x526fa1,0x72adc2,0x638dba,0x435f94,0x587ca2];
+const walls=[0x183867,0x1e4478,0x243b75,0x153969,0x314f89];
+function tower(x,z,w,d,h) {
+  const idx=Math.floor(random()*walls.length), color=walls[idx];
+  box(city,color,x,.1+h/2,z,w,h,d);
+  box(city,roofs[idx],x,h+.124,z,w+.026,.059,d+.026);
+  if(random()>.46) box(city,color,x,h+.19,z,w*.6,.11,d*.5);
+  const win=random()>.79?0xffab6c:random()>.48?0x45dbf1:0x2483b8;
+  for(let y=.38;y<h-.06;y+=.31){
+    if(random()>.7) continue;
+    box(city,win,x,y,z,w+.016,.059,d+.016,true);
+  }
+  if(h>2.65){
+    box(city,0x61e6ff,x,h+.11,z,w+.045,.063,d+.045,true);
+    box(city,0x345998,x,h+.36,z,.052,.44,.052);
+    box(city,0xeb5394,x,h+.61,z,.064,.091,.064,true);
+  }
+}
+function garden(x,z) {
+  box(city,0x06746d,x,.136,z,2.92,.1,2.92);
+  for(let i=0;i<14;i++){
+    const u=x+2.42*(random()-.5),v=z+2.42*(random()-.5);
+    const y=.38+random()*.46;
+    cyl(city,0x135c66,u,.27,v,.066,.066,.35,5);
+    cyl(city,i%3?0x19bb99:0x1bd1af,u,.3+y*.46,v,.015,.25,y,6);
+  }
+}
+for(const s of [-1,1]){
+  terrace(0,s*10,34,14.8);
+  for(let i=-16;i<17;i+=4){
+    for(let n=0;n<27;n++){
+      box(city,0x6a80ac,i,.094,s*(3.46+.514*n),.021,.009,.18,true);
+    }
+  }
+  for(const z of [4,8,12,16]){
+    for(let n=0;n<64;n++){
+      box(city,0x6a80ac,-16.2+.514*n,.094,s*z,.18,.009,.021,true);
+    }
+    if(z===16) continue;
+    for(let x=-14;x<=14;x+=4){
+      const zz=(z+2)*s;
+      box(city,0x405e8d,x,.098,zz,3.2,.09,3.2);
+      if(random()>.78 || (s<0 && z===12 && Math.abs(x)===2)){
+        garden(x,zz);
+      }else{
+        for(const a of [-1,1]) for(const b of [-1,1]) {
+          const h=.55+random()**2*(Math.abs(x)>4?3.7:1.55);
+          tower(x+.765*a,zz+.765*b,.93+random()*.4,.93+random()*.4,h);
+        }
+      }
+      for(const dir of [-1,1]){
+        box(city,0xdafbff,x+dir*1.52,.184,zz+1.53,.1,.09,.1,true);
+      }
+    }
+  }
+}
+for(const x of [-23,23]){
+  for(let z=-20;z<20;z+=8){
+    terrace(x,z,6,6);
+    for(const a of [-1,1]) for(const b of [-1,1])
+      tower(x+1.3*a,z+1.3*b,2,2,2+random()*5);
+  }
+}
+// Batch static cuboids with per-instance colours.
+for(const isBasic of [true,false]){
+  const batch=city.children.filter(o=>o.geometry===cube && !!o.material.isMeshBasicMaterial===isBasic);
+  const instances=new T.InstancedMesh(cube,makeMaterial(0xffffff,isBasic),batch.length);
+  batch.forEach((o,i)=>{
+    o.updateMatrix();
+    instances.setMatrixAt(i,o.matrix);
+    instances.setColorAt(i,o.material.color);
+    city.remove(o);
+  });
+  scene.add(instances);
+}
+const boats=[];
+for(const [x,z] of [[-8,-.52],[7,.68],[-17,.41],[16,-.57]]){
+  const b=group(scene,x,-.42,z);
+  box(b,0x193753,0,0,0,1.15,.22,.52);
+  box(b,0xf5c798,0,.145,0,.66,.136,.4);
+  box(b,0xfe6194,0,.238,0,.42,.061,.41,true);
+  boats.push({b,x});
+}
+
+// Trim the corners and move at constant arc length until the final deceleration.
+const raw=spec.waypoints.map(([x,z])=>new T.Vector3(x,.34,z));
+const path=new T.CurvePath();
+let from=raw[0];
+for(let i=1;i<raw.length-1;i++){
+  const a=raw[i].clone().lerp(raw[i-1],.11);
+  const b=raw[i].clone().lerp(raw[i+1],.11);
+  path.add(new T.LineCurve3(from,a));
+  path.add(new T.QuadraticBezierCurve3(a,raw[i],b));
+  from=b;
+}
+path.add(new T.LineCurve3(from,raw.at(-1)));
+const segments=480, sides=8;
+function trace(radius,color,y,opacity){
+  const tube=new T.TubeGeometry(path,segments,radius,sides,false);
+  const m=new T.MeshBasicMaterial({color,opacity,transparent:opacity<1,depthWrite:opacity===1});
+  const o=new T.Mesh(tube,m);
+  o.position.y=y;
+  scene.add(o);
+  return tube;
+}
+const ribbons=[trace(.28,0xff7110,-.07,1),trace(.205,spec.accent,.057,1),trace(.36,0xff9a0a,-.04,.18)];
+function circle(parent,r,c,y){
+  cyl(parent,c,0,y,0,r,r,.076,48,true);
+}
+const departure=group(scene,...raw[0].toArray());
+circle(departure,.59,0x112651,.1);
+circle(departure,.48,0xffffff,.19);
+circle(departure,.26,0x288eff,.29);
+const cursor=group(scene);
+circle(cursor,.81,0x091f4b,.08);
+circle(cursor,.707,0xffffff,.16);
+circle(cursor,.543,0x308bff,.26);
+const arrow=new T.Shape();
+arrow.moveTo(0,.39); arrow.lineTo(.315,-.29); arrow.lineTo(0,-.17); arrow.lineTo(-.315,-.29); arrow.closePath();
+const head=mesh(cursor,new T.ShapeGeometry(arrow),0xffffff,0,.31,0,true);
+head.rotation.x=-PI/2;
+// Keep the moving navigation icon readable over tall rooftops.
+cursor.children.forEach((part,index)=>{
+  part.material=part.material.clone();
+  part.material.depthTest=false;
+  part.material.depthWrite=false;
+  part.material.transparent=true;
+  part.renderOrder=10+index;
+});
+const ring=mesh(scene,new T.RingGeometry(.9,1,80),0xffffc0,0,.27,0,true);
+ring.rotation.x=-PI/2;
+ring.material=ring.material.clone();
+ring.material.transparent=true;
+
+const destination=raw.at(-1);
+const pin=group(scene);
+const marker=new T.Shape();
+marker.moveTo(0,0);
+marker.bezierCurveTo(-.36,.62,-1.62,1.75,-1.62,2.84);
+marker.absarc(0,2.84,1.62,PI,0,true);
+marker.bezierCurveTo(1.62,1.75,.36,.62,0,0);
+marker.closePath();
+mesh(pin,new T.ExtrudeGeometry(marker,{depth:.13,bevelSize:.034,bevelThickness:.03,bevelSegments:2,curveSegments:26}),0xff345c,0,0,0,true);
+mesh(pin,new T.CircleGeometry(1.02,48),0xffffff,0,2.84,.177,true);
+rod(pin,0xee174f,[-.54,2.85,.21],[-.15,2.46,.21],.129,true);
+rod(pin,0xee174f,[-.15,2.46,.21],[.56,3.23,.21],.129,true);
+
+const smooth=(a,b,t)=>T.MathUtils.smoothstep(t,a,b);
+function draw(t) {
+  const u=Math.min(1,t/3.36);
+  const progress=(u<.88?u:.88+(u-.88)*(1-(u-.88)/.24))/.94;
+  for(const tube of ribbons) tube.setDrawRange(0,Math.floor(progress*segments)*sides*6);
+  const p=path.getPoint(progress);
+  const ahead=path.getPoint(Math.min(progress+.009,1));
+  departure.visible=t>.073;
+  cursor.position.copy(p);
+  cursor.position.y+=.21;
+  cursor.rotation.y=Math.atan2(p.x-ahead.x,p.z-ahead.z);
+  cursor.scale.setScalar(Math.max(.001,1-smooth(3.24,3.38,t)));
+  const pull=smooth(1.65,3.93,t), angle=.38*cos(1.26*t)*(1-pull)+.102*pull;
+  const aim=path.getPoint(Math.min(1,progress+.024)).lerp(new T.Vector3(0,0,0),pull);
+  const tilt=.87+pull*.46, distance=24+pull*32;
+  camera.position.copy(aim).add(new T.Vector3(sin(angle)*cos(tilt),sin(tilt),cos(angle)*cos(tilt)).multiplyScalar(distance));
+  camera.lookAt(aim);
+  const land=smooth(3.16,3.57,t), bounce=Math.max(0,t-3.57);
+  pin.position.copy(destination);
+  pin.position.y+=5*(1-land)+Math.abs(sin(14*bounce))*Math.exp(-6*bounce)*1.6;
+  pin.quaternion.copy(camera.quaternion);
+  pin.scale.setScalar(Math.max(.001,land));
+  ring.position.copy(p); ring.position.y=.24;
+  const phase=t<3.36?(t*1.65)%1:Math.min(1,(t-3.36)*.94);
+  ring.scale.setScalar(.91+phase*(t<3.36?.82:3.05));
+  ring.material.opacity=1-phase;
+  for(const [i,{b,x}] of boats.entries()){
+    b.position.x=x+sin(t*.72+i)*2.21;
+    b.rotation.z=.067*sin(t*4+i);
+  }
+
+  renderer.render(scene,camera);
+}
+window.addEventListener('hf-seek',e=>draw(e.detail.time));
+draw(window.__hfThreeTime || 0);
+</script>
+</div>
+</body></html>

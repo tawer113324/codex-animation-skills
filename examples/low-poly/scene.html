@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0}
+html,body,#root,canvas{width:1080px;height:1920px;overflow:hidden;position:relative;display:block}
+canvas{image-rendering:pixelated}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+</head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-fps="30" data-width="1080" data-height="1920">
+<canvas id="view"></canvas>
+<script type="module">
+import * as T from 'three';
+const spec=__SPEC__, scene=new T.Scene(), TAU=Math.PI*2;
+const {sin,cos,PI}=Math;
+const group=(parent,x=0,y=0,z=0)=>{
+  const g=new T.Group();
+  parent.add(g);
+  g.position.set(x,y,z);
+  return g;
+};
+let seed=spec.seed;
+function random(){ seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296 }
+const mats=new Map(), cube=new T.BoxGeometry();
+function mesh(parent,geo,color,x,y,z,unlit=false) {
+  const key=color+':'+unlit;
+  if (!mats.has(key)) mats.set(key,makeMaterial(color,unlit));
+  const o=new T.Mesh(geo,mats.get(key));
+  parent.add(o); o.position.set(x,y,z);
+  return o;
+}
+function box(parent,c,x,y,z,w,h,d,unlit=false) {
+  const o=mesh(parent,cube,c,x,y,z,unlit);
+  o.scale.set(w,h,d);
+  return o;
+}
+function cyl(parent,c,x,y,z,r,s,h,n=12,unlit=false) {
+  return mesh(parent,new T.CylinderGeometry(r,s,h,n),c,x,y,z,unlit);
+}
+function rod(parent,c,p1,p2,r,unlit=false) {
+  const a=new T.Vector3(...p1), b=new T.Vector3(...p2), pos=a.clone().lerp(b,.5);
+  const o=cyl(parent,c,...pos.toArray(),r,r,a.distanceTo(b),6,unlit);
+  o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),b.sub(a).normalize());
+  return o;
+}
+
+// The Desert Express. The camera and the plane share a winding flight path.
+const renderer=new T.WebGLRenderer({canvas:document.querySelector('#view'),antialias:false});
+renderer.setSize(360,640,false);
+const camera=new T.PerspectiveCamera(54,9/16,.08,190);
+scene.fog=new T.FogExp2(0xffaf7b,.016);
+scene.add(new T.HemisphereLight(0xffe6f4,0xd18ebe,1.9));
+const sunLight=new T.DirectionalLight(0xffcc89,2.4);
+sunLight.position.set(-5,7,-4);
+scene.add(sunLight);
+const fill=new T.DirectionalLight(0xffe8df,1);
+fill.position.set(1,2,4);
+scene.add(fill);
+
+function makeMaterial(color,unlit) {
+  const mat=unlit ? new T.MeshBasicMaterial({color}) : new T.MeshLambertMaterial({color,flatShading:true});
+  mat.onBeforeCompile=shader=>{
+    shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
+      if(gl_Position.w>0.) {
+        vec2 pix=vec2(320.,568.);
+        gl_Position.xy=floor(gl_Position.xy/gl_Position.w*pix+.5)*gl_Position.w/pix;
+      }`);
+    shader.fragmentShader=shader.fragmentShader.replace('#include <dithering_fragment>',`#include <dithering_fragment>
+      float k=fract(dot(mod(floor(gl_FragCoord.xy),4.),vec2(.5,.75)));
+      gl_FragColor.rgb=floor(31.*gl_FragColor.rgb+k)/31.;`);
+  };
+  return mat;
+}
+const sky=document.createElement('canvas');
+sky.width=360; sky.height=640;
+const ctx=sky.getContext('2d'), gradient=ctx.createLinearGradient(0,0,0,330);
+for(const [p,c] of [[0,'#604eb2'],[.27,'#fe6a7d'],[.63,'#ffb052'],[1,'#ffe191']]) gradient.addColorStop(p,c);
+ctx.fillStyle=gradient;
+ctx.fillRect(0,0,360,640);
+const tex=new T.CanvasTexture(sky);
+tex.colorSpace=T.SRGBColorSpace;
+scene.background=tex;
+const sun=mesh(scene,new T.CircleGeometry(14,32),0xfff9c9,0,0,0,true);
+sun.material.fog=false;
+for(let i=0;i<60;i++){
+  const x=random()*134-67,y=11+random()*26,z=-125+random()*110;
+  for(let j=0;j<3;j++)
+    box(scene,j===0?0xffba97:0xffe39e,x+j*1.1,y+j*.6,z,3+random()*14,.8,2,true);
+}
+
+const path=z=>3.4*sin(-z*.107-.9);
+box(scene,0x337fac,0,-.55,-52,200,1,200,true);
+for(let i=0;i<1050;i++){
+  const x=(random()-.5)*27,z=10-random()*123;
+  const glint=Math.abs(x-2)<random()*2;
+  box(scene,glint?0xffde9d:random()>.5?0x76c5cc:0x5ca7c8,x,0,z,.12+random()*(glint?1.5:1),.012,.037+random()*.15,true);
+}
+const cliffColors=[0x903947,0xbc4d3e,0xff8840,0xd45f39,0xffac43];
+function mesa(x,z,r,h) {
+  const m=group(scene,x,-.3,z);
+  m.rotation.y=random()*PI;
+  m.scale.z=.82+random()*.65;
+  const layers=[[.34,1.32,1,0],[.1,1,.95,1],[.07,.95,.93,2],[.39,.93,.8,3],[.08,.82,.86,1],[.02,.87,.88,4]];
+  let base=0;
+  for(const [f,a,b,c] of layers){
+    cyl(m,cliffColors[c],0,base+f*h/2,0,b*r,a*r,f*h,7);
+    base+=f*h;
+  }
+}
+for(const side of [-1,1]) {
+  for(let i=0;i<33;i++){
+    const z=16-i*4;
+    mesa(path(z)+side*(11+random()*4),z,2+random()*2.2,2+10*random());
+    mesa(side*(21+random()*7),z,5+random()*3,12+random()*12);
+    mesa(path(z)+side*(7+random()*2),z,1+random()*1.3,1+random()*2);
+  }
+}
+// The opening clears both wings, even at full bank.
+const bridgeZ=-34;
+for(const side of [-1,1]){
+  const x=path(bridgeZ)+side*7.9;
+  mesa(x,bridgeZ,2.75,11);
+  box(scene,0xbd5038,x-side*1.25,9.3,bridgeZ,4,3.8,3.1).rotation.z=side*-.7;
+}
+for(let i=0;i<9;i++){
+  const x=path(bridgeZ)+(i-4)*1.7,y=10.4-.062*(i-4)**2;
+  box(scene,i%3===0?0xe36838:0xcd5935,x,y,bridgeZ,1.94,1.9,3.5).rotation.z=(4-i)*.067;
+  box(scene,0xffa343,x,y+1,bridgeZ,1.92,.36,3.65).rotation.z=(4-i)*.067;
+}
+
+// Biplane with brass struts, radial cowling and a silk scarf.
+const plane=group(scene), red=spec.accent, gold=0xffbb29, ink=0x291e34, ivory=0xfff1bf;
+function fuselage(c,z,r,s,d){
+  const piece=cyl(plane,c,0,0,z,r,s,d,12);
+  piece.rotation.x=-PI/2;
+}
+fuselage(red,.27,.46,.115,2.96);
+fuselage(gold,-1.23,.46,.46,.16);
+fuselage(ink,-1.38,.42,.45,.16);
+fuselage(red,-1.52,.11,.29,.2);
+const prop=group(plane,0,0,-1.53);
+box(prop,ink,0,0,0,.1,2.2,.06);
+for(const s of [-1,1]) box(prop,gold,0,s*1.08,0,.11,.14,.07);
+for(const y of [-.25,.84]){
+  box(plane,red,0,y,-.55,5.25,.119,.9);
+  for(const s of [-1,1]){
+    box(plane,ivory,s*2.08,y,-.55,.29,.13,.915);
+    box(plane,gold,s*2.42,y,-.55,.109,.13,.91);
+    box(plane,red,s*2.68,y,-.55,.15,.11,.69);
+    box(plane,0xb91d29,s*1.53,y,-.09,1,.097,.06);
+  }
+}
+for(const s of [-1,1]){
+  for(const z of [-.91,-.22]){
+    rod(plane,ink,[s*1.77,-.21,-.54],[s*1.85,.82,z],.039);
+    rod(plane,gold,[s*.23,.24,z],[s*.54,.82,z],.038);
+  }
+  rod(plane,ink,[s*.19,-.12,-.43],[s*.54,-.74,-.45],.055);
+  const tire=cyl(plane,ink,s*.54,-.75,-.45,.21,.21,.13);
+  tire.rotation.z=PI/2;
+  cyl(plane,gold,s*.54,-.75,-.45,.11,.11,.14).rotation.z=PI/2;
+}
+box(plane,red,0,.04,1.4,1.86,.078,.52);
+box(plane,red,0,.3,1.44,.102,.68,.55);
+box(plane,ivory,0,.42,1.44,.108,.13,.56);
+box(plane,gold,0,.65,1.44,.104,.09,.43);
+cyl(plane,ink,0,.266,.21,.286,.286,.12);
+mesh(plane,new T.DodecahedronGeometry(.263),0x6a3b2b,0,.52,.21);
+box(plane,ivory,0,.55,.21,.534,.067,.323);
+const scarf=[];
+for(let i=0;i<12;i++){
+  scarf.push(box(plane,gold,0,.42,.45+i*.087,.129,.072,.126));
+}
+function draw(t) {
+  const z=-t*13,x=path(z),y=4.15+sin(t*1.68)*.83+Math.max(0,t-3)*1.42;
+  plane.position.set(x,y,z);
+  plane.rotation.order='YXZ';
+  plane.rotation.set(.099*cos(t*1.68)+.109*T.MathUtils.smoothstep(t,2.77,3.23),-.35*cos(-z*.107-.9),.61*sin(-z*.107-.9));
+  prop.rotation.z=t*45;
+  for(const [i,piece] of scarf.entries()){
+    piece.position.y=.445+.015*i+.057*sin(t*16-i*.88);
+    piece.position.x=.034*i+.06*cos(t*14-i*.58);
+  }
+  camera.position.set(x+2.7*sin(t*1.49+.32),y+3.45+.89*cos(1.47*t),z+11+.6*sin(2*t));
+  camera.lookAt(x,y+.84,z-.5);
+  camera.rotateZ(-.083*sin(-z*.107-.9));
+  sun.position.set(1.5,19,z-111);
+
+  renderer.render(scene,camera);
+}
+window.addEventListener('hf-seek',e=>draw(e.detail.time));
+draw(window.__hfThreeTime || 0);
+</script>
+</div>
+</body></html>

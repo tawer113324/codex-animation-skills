@@ -1,15 +1,47 @@
 # Animation Reels для Codex
 
-[English](README.md) · **Русский**　 | 　[Установка](#установка) · [Стили](#стили) · [Исходники примеров](examples) · [Руководство](skills/animation-reels/references/ru/guide.md)
+[English](README.md) · **Русский**　 | 　[Галерея](#галерея) · [Установка](#установка) · [Стили](#стили) · [Исходники примеров](examples) · [Руководство](skills/animation-reels/references/ru/guide.md)
 
 Один скилл для коротких роликов в 2D и 3D. Опишите сцену по-русски или по-английски, выберите один из 15 стилей и получите MP4 на своём компьютере. Сцену, субтитры и время каждого действия можно менять.
 
-| Воздушная почта | Маяк на закате | Космический цветок | Звёздный кит |
-| :---: | :---: | :---: | :---: |
-| [![Курьер летит на бумажном самолётике](docs/media/airmail.gif)](docs/media/airmail.mp4) | [![На скале вырастает маяк](docs/media/beacon.gif)](docs/media/beacon.mp4) | [![Из кометы распускается цветок](docs/media/bloom.gif)](docs/media/bloom.mp4) | [![Звёзды складываются в кита](docs/media/whale.gif)](docs/media/whale.mp4) |
-| [MP4](docs/media/airmail.mp4) · [Сцена](examples/airmail) | [MP4](docs/media/beacon.mp4) · [Сцена](examples/beacon) | [MP4](docs/media/bloom.mp4) · [Сцена](examples/bloom) | [RU](docs/media/whale.mp4) · [EN](docs/media/whale.en.mp4) · [Сцена](examples/whale) |
+## Галерея
 
-Все четыре истории и [музыка к ним](examples/music.py) созданы для этого репозитория. Превью зациклены с ключевого момента. Откройте MP4, чтобы посмотреть ролик со звуком в разрешении 1080 × 1920.
+Нажмите на превью, чтобы открыть MP4 со звуком в разрешении 1080 × 1920. Название режима ведёт к инструкции, а ссылка «Сцена» открывает исходник. Все 15 роликов и музыка созданы для этой подборки.
+
+### Игровые сцены
+
+| [roblox](skills/animation-reels/references/ru/roblox.md) | [ps2](skills/animation-reels/references/ru/ps2.md) | [sims](skills/animation-reels/references/ru/sims.md) |
+| :---: | :---: | :---: |
+| [![Воздушная почта](docs/media/airmail.gif)](docs/media/airmail.mp4) | [![Утиный дрифт](docs/media/ps2.gif)](docs/media/ps2.mp4) | [![Сонная дискотека](docs/media/sims.gif)](docs/media/sims.mp4) |
+| **Воздушная почта**<br>[MP4](docs/media/airmail.mp4) · [Сцена](examples/airmail) | **Утиный дрифт**<br>[MP4](docs/media/ps2.mp4) · [Сцена](examples/ps2) | **Сонная дискотека**<br>[MP4](docs/media/sims.mp4) · [Сцена](examples/sims) |
+
+### Миры и пейзажи
+
+| [minecraft](skills/animation-reels/references/ru/minecraft.md) | [low-poly](skills/animation-reels/references/ru/low-poly.md) | [anthropic](skills/animation-reels/references/ru/anthropic.md) |
+| :---: | :---: | :---: |
+| [![Маяк на закате](docs/media/beacon.gif)](docs/media/beacon.mp4) | [![Полёт над каньоном](docs/media/low-poly.gif)](docs/media/low-poly.mp4) | [![За горизонт](docs/media/anthropic.gif)](docs/media/anthropic.mp4) |
+| **Маяк на закате**<br>[MP4](docs/media/beacon.mp4) · [Сцена](examples/beacon) | **Полёт над каньоном**<br>[MP4](docs/media/low-poly.mp4) · [Сцена](examples/low-poly) | **За горизонт**<br>[MP4](docs/media/anthropic.mp4) · [Сцена](examples/anthropic) |
+
+### Карты и устройства
+
+| [vox](skills/animation-reels/references/ru/vox.md) | [map-route](skills/animation-reels/references/ru/map-route.md) | [breakdown](skills/animation-reels/references/ru/breakdown.md) |
+| :---: | :---: | :---: |
+| [![Бумажный вулкан](docs/media/vox.gif)](docs/media/vox.mp4) | [![Ночная переправа](docs/media/map-route.gif)](docs/media/map-route.mp4) | [![Камера в разборе](docs/media/breakdown.gif)](docs/media/breakdown.mp4) |
+| **Бумажный вулкан**<br>[MP4](docs/media/vox.mp4) · [Сцена](examples/vox) | **Ночная переправа**<br>[MP4](docs/media/map-route.mp4) · [Сцена](examples/map-route) | **Камера в разборе**<br>[MP4](docs/media/breakdown.mp4) · [Сцена](examples/breakdown) |
+
+### Персонажи
+
+| [kurzgesagt](skills/animation-reels/references/ru/kurzgesagt.md) | [stick-figure](skills/animation-reels/references/ru/stick-figure.md) | [zach-d-films](skills/animation-reels/references/ru/zach-d-films.md) |
+| :---: | :---: | :---: |
+| [![Космический цветок](docs/media/bloom.gif)](docs/media/bloom.mp4) | [![Завтрак на голове](docs/media/stick-figure.gif)](docs/media/stick-figure.mp4) | [![Удар в объектив](docs/media/zach-d-films.gif)](docs/media/zach-d-films.mp4) |
+| **Космический цветок**<br>[MP4](docs/media/bloom.mp4) · [Сцена](examples/bloom) | **Завтрак на голове**<br>[MP4](docs/media/stick-figure.mp4) · [Сцена](examples/stick-figure) | **Удар в объектив**<br>[MP4](docs/media/zach-d-films.mp4) · [Сцена](examples/zach-d-films) |
+
+### Линии и данные
+
+| [dan-koe](skills/animation-reels/references/ru/dan-koe.md) | [minimalistic-graphics](skills/animation-reels/references/ru/minimalistic-graphics.md) | [graph](skills/animation-reels/references/ru/graph.md) |
+| :---: | :---: | :---: |
+| [![Метаморфоза](docs/media/dan-koe.gif)](docs/media/dan-koe.mp4) | [![Звёздный кит](docs/media/whale.gif)](docs/media/whale.mp4) | [![Набор высоты](docs/media/graph.gif)](docs/media/graph.mp4) |
+| **Метаморфоза**<br>[MP4](docs/media/dan-koe.mp4) · [Сцена](examples/dan-koe) | **Звёздный кит**<br>[MP4](docs/media/whale.mp4) · [Сцена](examples/whale) | **Набор высоты**<br>[MP4](docs/media/graph.mp4) · [Сцена](examples/graph) |
 
 ## Установка
 
@@ -70,7 +102,7 @@ python skills/animation-reels/scripts/reel.py minimalistic-graphics examples/wha
 
 Для маяка используйте `minecraft examples/beacon/spec.json`, для цветка — `kurzgesagt examples/bloom/spec.json`, для курьера — `roblox examples/airmail/spec.json`. У «Звёздного кита» есть [английская версия](examples/whale/spec.en.json). Команды для добавления звука собраны в [руководстве к примерам](examples/README.md).
 
-Тринадцать коротких шаблонов выводят видео без звука с частотой 30 кадров/с. Для двух стилей с диктором [engine.py](skills/animation-reels/scripts/engine.py) принимает запись и временные метки слов. Локальные модели синтеза и распознавания рассчитаны на английский. Для них нужны Python 3.10–3.13 и около 1 ГБ загрузок через `setup.py --voice`. Для русской озвучки используйте запись и [разметку по словам в секундах](skills/animation-reels/references/ru/stick-figure.md). Все четыре примера можно собрать без платных сервисов.
+Тринадцать коротких шаблонов выводят видео без звука с частотой 30 кадров/с. Для двух стилей с диктором [engine.py](skills/animation-reels/scripts/engine.py) принимает запись и временные метки слов. Локальные модели синтеза и распознавания рассчитаны на английский. Для них нужны Python 3.10–3.13 и около 1 ГБ загрузок через `setup.py --voice`. Для русской озвучки используйте запись и [разметку по словам в секундах](skills/animation-reels/references/ru/stick-figure.md). Все примеры можно собрать без платных сервисов.
 
 Команда `python tests/check.py` локально проверяет ссылки, языковые версии руководств и параметры примеров.
 

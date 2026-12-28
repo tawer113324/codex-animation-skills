@@ -1,0 +1,27 @@
+{
+  "template": "scene.html",
+  "title": "ORBIT",
+  "subtitle": "35",
+  "labels": [
+    [
+      "FILTER"
+    ],
+    [
+      "FOCUS"
+    ],
+    [
+      "GLASS"
+    ],
+    [
+      "IRIS"
+    ],
+    [
+      "MOUNT"
+    ],
+    [
+      "BODY"
+    ]
+  ],
+  "accent": "#ff6b28",
+  "out": "breakdown.mp4"
+}

@@ -1,0 +1,10 @@
+{
+  "template": "scene.html",
+  "title": [
+    "Lava!"
+  ],
+  "highlight": "Lava!",
+  "accent": "#ffcf24",
+  "line": "#fd4920",
+  "out": "vox.mp4"
+}
