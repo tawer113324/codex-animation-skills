@@ -1,0 +1,13 @@
+{
+  "name": "animation-skills-kit",
+  "private": true,
+  "description": "Local browser rendering for the Animation Reels skill.",
+  "dependencies": {
+    "@ffprobe-installer/ffprobe": "2.1.2",
+    "@fontsource/inter": "5.1.0",
+    "@fontsource/montserrat": "5.1.0",
+    "gsap": "3.12.5",
+    "playwright": "1.57.0",
+    "three": "0.169.0"
+  }
+}

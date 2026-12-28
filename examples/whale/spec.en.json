@@ -1,0 +1,9 @@
+{
+  "template": "scene.html",
+  "lines": [
+    "Connect the stars",
+    "See the whale?"
+  ],
+  "hold": 1.8,
+  "out": "whale.en.mp4"
+}

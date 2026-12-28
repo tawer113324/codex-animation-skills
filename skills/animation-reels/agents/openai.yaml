@@ -1,0 +1,4 @@
+interface:
+  display_name: "Animation Reels"
+  short_description: "15 animation styles · Анимация на русском и английском"
+  default_prompt: "Use $animation-reels to create a short original animation. Сюжет и текст подбери на языке моего запроса."

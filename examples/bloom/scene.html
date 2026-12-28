@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body,#root,svg{width:1080px;height:1920px;overflow:hidden;background:#100b37}
+#root{position:relative}
+svg{position:absolute;inset:0}
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-fps="30" data-width="1080" data-height="1920">
+<svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1">
+  <stop stop-color="#110e43"/><stop offset=".44" stop-color="#302380"/><stop offset=".8" stop-color="#9443ba"/><stop offset="1" stop-color="#391864"/>
+ </linearGradient>
+ <radialGradient id="haze"><stop stop-color="#ef72cc" stop-opacity=".65"/><stop offset="1" stop-color="#e667d0" stop-opacity="0"/></radialGradient>
+ <radialGradient id="fire"><stop stop-color="#fffab4"/><stop offset=".18" stop-color="#ffce55" stop-opacity=".8"/><stop offset="1" stop-color="#ff9940" stop-opacity="0"/></radialGradient>
+ <linearGradient id="petal" x2="0" y2="1">
+  <stop stop-color="#ffcf96"/><stop offset=".22" stop-color="#ff8e72"/><stop offset=".66" stop-color="#ff3d73"/><stop offset="1" stop-color="#ca1355"/>
+ </linearGradient>
+ <linearGradient id="inner" x2="0" y2="1">
+  <stop stop-color="#fff095"/><stop offset=".49" stop-color="#ffae41"/><stop offset="1" stop-color="#ff5d53"/>
+ </linearGradient>
+ <linearGradient id="leaf" x2="1" y2=".6">
+  <stop stop-color="#10a08e"/><stop offset=".55" stop-color="#0de4ab"/><stop offset="1" stop-color="#d1fb62"/>
+ </linearGradient>
+ <linearGradient id="rock" x2="0" y2="1"><stop stop-color="#5a3091"/><stop offset="1" stop-color="#140f3e"/></linearGradient>
+ <linearGradient id="tracer" x2="0" y2="1"><stop stop-color="#ffe599" stop-opacity="0"/><stop offset="1" stop-color="#ffe49d"/></linearGradient>
+ <path id="glint" d="M0 -46 Q3 -3 32 0 Q3 3 0 46 Q-3 3 -32 0 Q-3 -3 0 -46"/>
+ <clipPath id="bands"><circle r="141"/></clipPath>
+ <clipPath id="honey"><ellipse rx="87" ry="64"/></clipPath>
+</defs>
+<rect width="1080" height="1920" fill="url(#sky)"/>
+<ellipse cx="530" cy="1420" rx="840" ry="850" fill="url(#haze)"/>
+</svg>
+<script src="vendor/gsap.min.js"></script>
+<script>
+(function(){
+const SPEC=__SPEC__;
+const svg=document.querySelector('svg');
+const dur=Number(document.getElementById('root').dataset.duration);
+const tl=gsap.timeline({paused:true}), TAU=Math.PI*2;
+const {sin,cos,abs,pow}=Math;
+const attr=(node,o)=>{for(const k in o)node.setAttribute(k,o[k]);return node};
+function el(p,type,o={}){
+ const node=document.createElementNS(svg.namespaceURI,type);attr(node,o);p.appendChild(node);return node
+}
+const pose=(p,x=0,y=0,a=0,w=1,h=w)=>attr(p,{transform:'translate('+x+' '+y+') rotate('+a+') scale('+w+' '+h+')'});
+const group=(p,...args)=>pose(el(p,'g'),...args);
+const oval=(p,cx,cy,rx,ry,fill,opacity=1)=>el(p,'ellipse',{cx,cy,rx,ry,fill,opacity});
+const dot=(p,x,y,r,c,a)=>oval(p,x,y,r,r,c,a);
+const star=(p,x,y,r,fill)=>pose(el(p,'use',{href:'#glint',fill}),x,y,0,r);
+const path=(p,d,fill,opacity=1)=>el(p,'path',{d,fill,opacity});
+const stroke=(p,d,col,w,opacity=1)=>el(p,'path',{d,stroke:col,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none',opacity});
+const clip=n=>Math.min(1,Math.max(0,n));
+const S=(a,b,t)=>{const u=clip((t-a)/(b-a));return u*u*(3-2*u)};
+const pop=(t,a,b)=>{const v=clip((t-a)/(b-a))-1;return 1+v*v*(2.62*v+1.62)};
+let seed=SPEC.seed||347;
+function rand(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}
+const range=(min,max)=>min+(max-min)*rand();
+const twinkle=[],floats=[],sparks=[];
+const deep=group(svg);
+for(let i=0;i<244;i++){
+ const x=range(-40,1120),y=range(-110,1930),r=range(1,4.35);
+ const n=i%10===0?star(deep,x,y,r*.2,'#acffff'):dot(deep,x,y,r,i%3===0?'#84faff':'#f8ddff');
+ twinkle.push([n,rand()*TAU]);
+}
+function saturn(){
+ const g=group(deep,810,254,-21);dot(g,0,0,244,'url(#haze)',.47);
+ const ring='M-246 0 A246 49 0 1 1 246 0';
+ stroke(g,ring,'#e1a3ff',24);stroke(g,ring,'#855fff',6);
+ dot(g,0,0,141,'#996bfc');
+ const zone=el(g,'g',{'clip-path':'url(#bands)'});
+ path(zone,'M-180 -108 Q-19 -34 163 -105 V-165 H-180Z','#fec5fd');
+ path(zone,'M-181 -80 Q0 -11 181 -78 V-30 Q-12 44 -181 -36Z','#d292ff');
+ stroke(zone,'M-190 -1 Q10 67 179 2','#b98aff',13);
+ path(zone,'M-160 26 Q-18 94 174 35 V147 H-160Z','#7050da');
+ path(zone,'M28 -162 A158 172 0 0 0 85 146 H-165 V-170Z','#321581',.39);
+ stroke(g,'M-246 0 A246 49 0 1 0 246 0','#e3abff',24);stroke(g,'M-246 0 A246 49 0 1 0 246 0','#ffddda',6);
+ return g
+}
+const sat=saturn();
+const moon=group(deep,131,601);
+dot(moon,0,0,72,'#45c8ee');dot(moon,27,-29,13,'#9bfbff');dot(moon,50,5,7,'#9bfbff');
+path(moon,'M-32 -64 A72 72 0 0 0 39 61 Q-37 53 -32 -64','#3957c1');
+dot(deep,268,298,21,'#fd8ac0');dot(deep,304,272,6,'#ffa8d2');
+for(let i=0;i<3;i++){
+ const tail=group(deep,145+i*456,200+i%2*425,-32);
+ stroke(tail,'M-45 0 H102','#a997fa',3,.37);stroke(tail,'M-39 0 H28','#ffeeb7',5,.7);
+ dot(tail,-43,0,6,'#ffe9a7');
+}
+const world=group(svg);
+const atmosphere=group(world);
+for(let i=0;i<11;i++){
+ const g=group(atmosphere,i%2?1080-range(4,160):range(-30,163),range(1050,1730),0,range(.2,.8));
+ oval(g,0,0,135,23,'#ae83f3',.52);oval(g,40,-23,84,38,'#ae83f3',.5);
+}
+const island=group(world,540,1464);
+const cliff=group(island);
+path(cliff,'M-454 0 Q-443 94 -377 103 Q-335 208 -280 180 Q-267 271 -174 256 Q-155 305 -135 301 Q-104 349 -80 313 Q-12 435 58 314 Q144 344 182 243 Q293 230 290 186 Q364 162 380 107 Q452 65 454 0Z','url(#rock)');
+path(cliff,'M-422 14 L-378 101 Q-331 219 -265 174 L-210 251 Q-162 294 -152 254 L-85 316 L-12 355 L-63 249 L-162 160 L-175 5Z','#130b40',.42);
+path(cliff,'M350 67 L233 179 L174 226 L205 150 L188 77Z','#8044ce');
+for(let i=0;i<66;i++){
+ const y=range(82,297),x=(rand()*2-1)*(408-y*1.03),r=range(3,11);
+ dot(cliff,x,y,r,i%2?'#2b165e':'#8c4ed3',.66)
+}
+for(const [x,y,a,s] of [[-392,193,23,1],[-251,343,-17,.56],[388,201,37,.62],[312,311,63,1.1],[107,374,29,.45]]){
+ const g=group(island,x,y,a,s);floats.push([g,x,y,a,s]);
+ path(g,'M-22 -13 L8 -26 L29 -1 L18 26 L-11 24 L-24 6Z','#371b6e');path(g,'M-22 -13 L8 -26 L29 -1 L-3 6Z','#ab67f8');
+}
+oval(island,0,0,453,105,'#146b84');
+oval(island,0,-13,453,96,'#18bc98');
+for(let i=0;i<29;i++){
+ const a=i/28*Math.PI,x=419*cos(a),y=91*sin(a)-6,len=range(17,89);
+ stroke(island,'M'+x+' '+y+'q-9 '+len*.42+' 0 '+len,'#16be97',range(8,29));
+ if(i%3===0)dot(island,x,y+len,8,'#75efa0')
+}
+oval(island,0,-30,446,88,'#6be675');oval(island,28,-46,392,64,'#aeff77');
+for(let i=0;i<84;i++){
+ const phi=rand()*TAU,r=Math.sqrt(rand());
+ oval(island,r*408*cos(phi),r*72*sin(phi)-31,range(3,17),range(2,7),i%4?'#39bd6c':'#faff9a',.67)
+}
+function leaf(g,s){
+ const v=group(g,0,0,0,s);
+ path(v,'M0 0 C32 -159 201 -148 311 -142 C291 -48 238 23 122 22 Q54 19 0 0','url(#leaf)');
+ path(v,'M0 0 C106 -25 206 -54 311 -142 C253 16 153 55 0 0','#096f82',.6);
+ stroke(v,'M0 0 Q169 -27 295 -132','#b8f981',5);
+ stroke(v,'M112 -36 L120 -77 M158 -57 L171 -102 M198 -77 L218 -111','#ddff8b',3,.66);
+ return v
+}
+for(const side of [-1,1]){
+ const bush=group(island,side*320,-56,0,side,1);
+ for(let i=0;i<6;i++)pose(leaf(bush,1),i*18-50,range(0,40),-132+i*25,.26+rand()*.21);
+ for(let i=0;i<4;i++){
+  const m=group(bush,i*51-68,30-i%2*14,(-2+i)*13,.6+rand()*.53);
+  stroke(m,'M0 0 Q10 -46 0 -67','#ffe2d4',15);
+  path(m,'M-49 -58 Q-43 -103 -8 -107 Q34 -113 52 -57 Q0 -36 -49 -58','#ff719c');
+  oval(m,1,-57,50,11,'#aa346e');dot(m,-16,-86,8,'#ffe0a6');dot(m,9,-79,6,'#fff0c1')
+ }
+}
+const bed=group(island,0,-37);
+oval(bed,0,0,131,29,'#39ad69');oval(bed,0,0,79,20,'#4e286a');
+const plant=group(bed);
+const root=stroke(plant,'M0 0','#08777d',35);
+const stem=stroke(plant,'M0 0','#4add91',23);
+const vein=stroke(plant,'M0 0','#b9fc67',6);
+const leaves=Array.from({length:5},()=>leaf(plant,1));
+const blossom=group(plant);
+dot(blossom,0,0,545,'url(#haze)',.64);
+const petals=[];
+function petal(i,n,layer){
+ const g=group(blossom);
+ const c=layer?'#ffbf6a':'#ff5b73';
+ path(g,'M0 0 C-30 -79 -159 -161 -95 -281 Q-64 -336 0 -322 Q81 -342 106 -248 C135 -150 58 -103 0 0',layer?'url(#inner)':'url(#petal)');
+ path(g,'M0 0 C-30 -79 -159 -161 -95 -281 C-118 -148 -20 -121 0 -18Z',layer?'#e0434a':'#db255f',.61);
+ path(g,'M0 -3 Q-33 -112 16 -244 Q0 -130 42 -69Z',c,.88);
+ stroke(g,'M-67 -238 Q-63 -285 -15 -296','#fff9de',9,.61);
+ dot(g,-66,-211,5,'#fff5cd',.69);
+ petals.push([g,i/n*360+layer*16,layer,i])
+}
+for(let i=0;i<11;i++)petal(i,11,0);
+for(let i=0;i<9;i++)petal(i,9,1);
+const centre=group(blossom);
+dot(centre,0,6,123,'#d33a51');dot(centre,0,-7,120,'#ffb337');dot(centre,0,-13,106,'#ffe54e');
+for(let i=0;i<70;i++){
+ const a=i*2.39996323,r=11.6*Math.sqrt(i+.5),x=r*cos(a),y=r*sin(a)-12;
+ dot(centre,x,y,8.2,'#f49326');dot(centre,x+1,y-4,6.7,i%5?'#fff39c':'#ffdc62');
+}
+const rain=group(world);
+path(rain,'M-17 0 Q-73 -197 99 -605 Q-13 -246 20 0Z','url(#tracer)');
+dot(rain,0,0,180,'url(#fire)');
+const bean=group(rain);
+path(bean,'M0 -74 C-17 -33 -68 -5 -41 37 C-11 88 71 50 42 -12 Q35 -35 0 -74','#ffba29');
+path(bean,'M0 -74 Q58 -15 45 21 Q28 52 -12 54 Q26 16 0 -74','#ff713e');
+oval(bean,-15,3,13,23,'#fffddb');dot(bean,-5,-26,5,'#fffddb');
+const blast=group(world,540,1427),halo=el(blast,'circle',{r:1,stroke:'#ffe592',fill:'none'});
+for(let i=0;i<74;i++){
+ const phase=range(0,TAU),d=range(1,2),color=['#fff599','#fffff7','#fba8df','#64ffe7'][i%4];
+ const g=i%3?dot(world,0,0,range(3,9),color):star(world,0,0,.49,color);
+ sparks.push([g,phase,d,rand(),i]);
+}
+// A bee with two independently beating wings and a striped abdomen.
+const bee=group(world);
+const trail=stroke(world,'M0 0','#fffcc0',4,.8);
+world.insertBefore(trail,bee);attr(trail,{'stroke-dasharray':'7 18'});
+const wings=[];
+for(const i of [1,-1]){
+ const wing=group(bee,0,-31);
+ path(wing,'M0 1 Q-58 -101 -5 -126 Q51 -144 56 -85 Q55 -36 0 1','#d2ffff',.94);
+ path(wing,'M0 1 Q3 -55 43 -112 C71 -49 22 -21 0 1','#86cffb');
+ stroke(wing,'M-13 -44 Q-25 -92 -4 -106','#fff',9);
+ wings.push(wing)
+}
+const legs=group(bee);
+for(let i=-1;i<=1;i++)stroke(legs,'M'+(i*32)+' 34 q12 18 2 44 l-8 0','#2a1a48',10);
+path(bee,'M61 -23 L112 5 L58 26Z','#24193e');
+oval(bee,0,0,87,64,'#ffb72b');
+const bands=el(bee,'g',{'clip-path':'url(#honey)'});
+for(let i=0;i<2;i++)stroke(bands,'M'+(i*53-8)+' -68 q40 68 0 136','#342047',26);
+path(bands,'M-102 -14 Q-6 69 98 7 L96 82 H-104Z','#780c48',.2);
+dot(bee,-62,-6,57,'#ffce40');
+for(let i of [-1,1]){
+ const a=group(bee,-62,-48,i*26);
+ stroke(a,'M0 0 Q0 -24 -15 -33','#352047',6);dot(a,-14,-34,8,'#43234c')
+}
+const eyes=group(bee,-75,-9);
+for(let i of [-1,1]){
+ oval(eyes,i*19,0,7,12,'#201938');dot(eyes,i*19+1,-5,2.7,'#fff')
+}
+stroke(bee,'M-82 10 q8 12 16 0','#342047',4);oval(bee,-40,10,10,6,'#ff7959');
+const flight='M1240 524 C992 684 693 604 682 489 C669 351 944 411 908 548 Q886 648 667 725';
+attr(trail,{d:flight});
+const length=trail.getTotalLength();
+const points=Array.from({length:361},(_,i)=>trail.getPointAtLength(length*i/360));
+attr(trail,{'stroke-dasharray':'9 17'});
+const life={t:0};
+function draw(){
+ const t=life.t;
+ const growth=S(1.02,2.86,t);
+ const opening=pop(t,2.52,3.54);
+ const zoom=1+.38*(1-S(.8,2.94,t))+.048*S(4.5,6,t);
+ pose(world,540*(1-zoom),1010*(1-zoom)-147*S(.1,.94,t)*(1-S(1.04,2.93,t)),0,zoom);
+ pose(deep,0,-85*S(0,1.18,t)+85*S(1.18,3.25,t));
+ pose(sat,830,213+10*sin(t*1.3)-48*S(2.31,4.14,t),-21+3*sin(t*.9),.78-.05*S(2.2,4.2,t));
+ pose(moon,131,601+35*cos(t*1.1));
+ for(const [g,x,y,a,s] of floats)pose(g,x,y+14*sin(t*2+a),a+t*12,s);
+ for(const [n,p] of twinkle)n.setAttribute('opacity',.47+.4*cos(t*2.7+p));
+ const fall=clip(t/1.005);
+ pose(rain,540-190*(1-fall)**2+56*sin(fall*Math.PI),555+872*fall**1.83,-23*(1-fall)+8*fall,1-S(.994,1.125,t));
+ pose(bean,0,0,-30+fall*71);
+ const burst=S(.94,1.63,t);
+ attr(halo,{r:burst*245,'stroke-width':12*(1-burst),opacity:1-burst});pose(blast,540,1427,0,1,.29);
+ const bounce=t>4.72?Math.exp(-(t-4.72)*4.1)*sin(13*(t-4.72)):0;
+ const sway=26*sin(t*2.2)*growth;
+ const h=665*growth-27*bounce;
+ const tip=sway-37*sin(Math.PI*growth);
+ const d='M0 0 C'+(-68*growth)+' '+(-.47*h)+' '+(76*growth+tip)+' '+(-.7*h)+' '+tip+' '+(-h);
+ for(const item of [root,stem,vein])attr(item,{d,opacity:S(1.04,1.24,t)});
+ pose(vein,-6,0);
+ leaves.forEach((g,i)=>{
+  const side=i%2?1:-1,k=(i+1)*.142;
+  const scale=pop(t,1.08+i*.205,1.8+i*.205)*[.85,.99,.84,.64,.56][i];
+  const x=3*(1-k)*(1-k)*k*(-68*growth)+3*(1-k)*k*k*(76*growth+tip)+k*k*k*tip;
+  const y=-h*(3*(1-k)*(1-k)*k*.47+3*(1-k)*k*k*.7+k*k*k);
+  pose(g,x,y,side*(3*sin(3*t+i)-14*(1-scale)+i*6),scale*side,scale);
+ });
+ const bud=.26*S(1.37,2.38,t)+.74*opening;
+ pose(blossom,tip,-h,5*sin(2*t)-34*(1-opening),bud);
+ petals.forEach(([g,a,l,i])=>{
+  const u=pop(t,2.37+.079*(i%4)+.24*l,3.40+.079*(i%4)+.26*l);
+  const size=l?.73:1.13;
+  pose(g,0,0,(a>180?a-360:a)*(.098+.902*u)+l*2*sin(3*t),size*(.32+.68*u),size*(.69+.31*u+.026*sin(t*3+i)))
+ });
+ pose(centre,0,0,8*sin(t),pop(t,2.76,3.62));
+ const flightTime=S(3.47,4.87,t);
+ const idx=Math.min(359,Math.floor(flightTime*360)), blend=flightTime*360-idx;
+ const p={x:points[idx].x*(1-blend)+points[idx+1].x*blend,y:points[idx].y*(1-blend)+points[idx+1].y*blend};
+ const settle=S(4.45,4.88,t);
+ const arc=S(5.27,5.97,t);
+ const x=p.x+(tip-49)*settle+173*arc;
+ const y=p.y+(-h+551)*settle+7*sin(t*13)-121*arc;
+ const beeScale=1.14+.13*arc;
+ pose(bee,x,y,9*sin(t*7)*(1-.7*settle)-16*settle+22*arc,beeScale);
+ pose(eyes,-75,-9,0,1,1-.94*(S(4.9,4.99,t)-S(5.06,5.16,t)));
+ pose(legs,0,0,0,1,1-.3*settle*(1-arc));
+ wings.forEach((g,i)=>pose(g,0,-31,(i?42:-14)+(i?1:-1)*19*sin(t*60+i)*(.9-.65*settle+.7*arc),1,.88+.12*cos(t*60+i)));
+ const tail=points.slice(Math.max(0,Math.floor(flightTime*360)-166),Math.round(flightTime*360));
+ attr(trail,{d:tail.length>1?'M'+tail.map(p=>p.x.toFixed(2)+' '+p.y.toFixed(2)).join(' L'):'M0 0',opacity:.8*(1-S(4.18,4.73,t))});
+ for(const [g,phi,d,rnd,i] of sparks){
+  const flower=i>20, puff=i>55;
+  const u=clip((t-(puff?4.7:flower?2.89:.94)-rnd*.23)/(puff?1.31:flower?2.1:.82));
+  const size=sin(Math.PI*u)*(i%3?1:.32+.4*rnd);
+  const radius=(1-(1-u)**3)*d*(puff?119:flower?289:110);
+  const xx=(puff?616:540)+radius*cos(phi);
+  const yy=(puff?713:flower?770:1427)+(flower&&!puff?sin(phi)*radius:-(.3+abs(sin(phi)))*radius)+u*u*(flower?75:124);
+  pose(g,xx,yy,25*t+phi*16,size);
+ }
+}
+tl.to(life,{t:dur,duration:dur,ease:'none',onUpdate:draw});draw();
+window.__timelines=window.__timelines||{};window.__timelines.main=tl;
+})();
+</script>
+</div>
+</body></html>

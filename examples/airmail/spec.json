@@ -1,0 +1,12 @@
+{
+  "template": "scene.html",
+  "out": "airmail.mp4",
+  "hold": 2,
+  "hoodie": "#f7352b",
+  "beanie": "#ff412a",
+  "lines": [
+    "AIR MAIL"
+  ],
+  "board": [],
+  "oof": "!"
+}

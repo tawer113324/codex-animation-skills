@@ -1,0 +1,12 @@
+{
+  "template": "scene.html",
+  "out": "beacon.mp4",
+  "lines": [
+    ""
+  ],
+  "hold": 2.4,
+  "seed": 193,
+  "shell": "#fff1d2",
+  "stripe": "#ed343a",
+  "roof": "#253557"
+}

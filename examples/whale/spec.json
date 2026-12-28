@@ -1,0 +1,9 @@
+{
+  "template": "scene.html",
+  "lines": [
+    "Соедини звёзды",
+    "Видишь кита?"
+  ],
+  "hold": 1.8,
+  "out": "whale.mp4"
+}

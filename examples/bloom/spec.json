@@ -1,0 +1,8 @@
+{
+  "template": "scene.html",
+  "out": "bloom.mp4",
+  "lines": [""],
+  "tag": "",
+  "hold": 2,
+  "seed": 347
+}
