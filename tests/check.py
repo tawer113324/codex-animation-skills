@@ -3,6 +3,7 @@ import ast
 import json
 from pathlib import Path
 import re
+import struct
 import subprocess
 import sys
 import tempfile
@@ -49,6 +50,15 @@ with tempfile.TemporaryDirectory() as tmp:
     assert count == 26
 examples = repo / 'examples'
 media = repo / 'docs' / 'media'
+with (repo / 'docs/all-styles.gif').open('rb') as preview:
+    signature, width, height = struct.unpack('<6sHH', preview.read(10))
+    assert signature == b'GIF89a' and (width, height) == (940, 1056)
+pages = {}
+for lang in ('README.md', 'README.ru.md'):
+    page = (repo / lang).read_text('utf8')
+    gifs = re.findall(r'!\[[^\]]*\]\(([^)]+\.gif)\)', page)
+    assert gifs == ['docs/all-styles.gif'], (lang, gifs)
+    pages[lang] = page
 for helper in examples.glob('*.py'):
     ast.parse(helper.read_text('utf8'), filename=str(helper))
 titles = {'roblox': 'airmail', 'kurzgesagt': 'bloom', 'minecraft': 'beacon',
@@ -67,13 +77,14 @@ for name in names:
             assert 'hf-seek' in template or '__timelines.main' in template, file
             assert (media / spec['out']).is_file(), file
             check(name, file)
-    for lang in ('README.md', 'README.ru.md'):
+    for lang, page in pages.items():
         stem = 'whale.en' if title == 'whale' and lang == 'README.md' else title
-        page = (repo / lang).read_text('utf8')
-        assert f'](docs/media/{stem}.gif)](docs/media/{stem}.mp4)' in page, (lang, name)
+        guide = docs / 'ru' if lang == 'README.ru.md' else docs
+        assert f']({guide.relative_to(repo).as_posix()}/{name}.md)' in page, (lang, name)
+        assert f'](docs/media/{stem}.mp4)' in page, (lang, name)
         assert f'](examples/{title})' in page, (lang, name)
         with (media / (stem + '.mp4')).open('rb') as video:
             assert video.read(8)[4:] == b'ftyp', stem
         with (media / (stem + '.gif')).open('rb') as gif:
             assert gif.read(3) == b'GIF', stem
-print('OK: 15 styles, two galleries, 26 guide specs and 15 original scenes.')
+print('OK: 15 styles, one shared preview, two languages, 26 guide specs and 15 original scenes.')

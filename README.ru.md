@@ -1,47 +1,32 @@
 # Animation Reels для Codex
 
-[English](README.md) · **Русский**　 | 　[Галерея](#галерея) · [Установка](#установка) · [Стили](#стили) · [Исходники примеров](examples) · [Руководство](skills/animation-reels/references/ru/guide.md)
+[English](README.md) · **Русский**　 | 　[Стили](#стили) · [Установка](#установка) · [Исходники примеров](examples) · [Руководство](skills/animation-reels/references/ru/guide.md)
 
-Один скилл для коротких роликов в 2D и 3D. Опишите сцену по-русски или по-английски, выберите один из 15 стилей и получите MP4 на своём компьютере. Сцену, субтитры и время каждого действия можно менять.
+Опишите сцену по-русски или по-английски. Codex соберёт ролик в одном из 15 стилей и сохранит MP4 на вашем компьютере.
 
-## Галерея
+<a name="галерея"></a>
 
-Нажмите на превью, чтобы открыть MP4 со звуком в разрешении 1080 × 1920. Название режима ведёт к инструкции, а ссылка «Сцена» открывает исходник. Все 15 роликов и музыка созданы для этой подборки.
+![Все 15 стилей анимации в одной сетке](docs/all-styles.gif)
 
-### Игровые сцены
+## Стили
 
-| [roblox](skills/animation-reels/references/ru/roblox.md) | [ps2](skills/animation-reels/references/ru/ps2.md) | [sims](skills/animation-reels/references/ru/sims.md) |
-| :---: | :---: | :---: |
-| [![Воздушная почта](docs/media/airmail.gif)](docs/media/airmail.mp4) | [![Утиный дрифт](docs/media/ps2.gif)](docs/media/ps2.mp4) | [![Сонная дискотека](docs/media/sims.gif)](docs/media/sims.mp4) |
-| **Воздушная почта**<br>[MP4](docs/media/airmail.mp4) · [Сцена](examples/airmail) | **Утиный дрифт**<br>[MP4](docs/media/ps2.mp4) · [Сцена](examples/ps2) | **Сонная дискотека**<br>[MP4](docs/media/sims.mp4) · [Сцена](examples/sims) |
-
-### Миры и пейзажи
-
-| [minecraft](skills/animation-reels/references/ru/minecraft.md) | [low-poly](skills/animation-reels/references/ru/low-poly.md) | [anthropic](skills/animation-reels/references/ru/anthropic.md) |
-| :---: | :---: | :---: |
-| [![Маяк на закате](docs/media/beacon.gif)](docs/media/beacon.mp4) | [![Полёт над каньоном](docs/media/low-poly.gif)](docs/media/low-poly.mp4) | [![За горизонт](docs/media/anthropic.gif)](docs/media/anthropic.mp4) |
-| **Маяк на закате**<br>[MP4](docs/media/beacon.mp4) · [Сцена](examples/beacon) | **Полёт над каньоном**<br>[MP4](docs/media/low-poly.mp4) · [Сцена](examples/low-poly) | **За горизонт**<br>[MP4](docs/media/anthropic.mp4) · [Сцена](examples/anthropic) |
-
-### Карты и устройства
-
-| [vox](skills/animation-reels/references/ru/vox.md) | [map-route](skills/animation-reels/references/ru/map-route.md) | [breakdown](skills/animation-reels/references/ru/breakdown.md) |
-| :---: | :---: | :---: |
-| [![Бумажный вулкан](docs/media/vox.gif)](docs/media/vox.mp4) | [![Ночная переправа](docs/media/map-route.gif)](docs/media/map-route.mp4) | [![Камера в разборе](docs/media/breakdown.gif)](docs/media/breakdown.mp4) |
-| **Бумажный вулкан**<br>[MP4](docs/media/vox.mp4) · [Сцена](examples/vox) | **Ночная переправа**<br>[MP4](docs/media/map-route.mp4) · [Сцена](examples/map-route) | **Камера в разборе**<br>[MP4](docs/media/breakdown.mp4) · [Сцена](examples/breakdown) |
-
-### Персонажи
-
-| [kurzgesagt](skills/animation-reels/references/ru/kurzgesagt.md) | [stick-figure](skills/animation-reels/references/ru/stick-figure.md) | [zach-d-films](skills/animation-reels/references/ru/zach-d-films.md) |
-| :---: | :---: | :---: |
-| [![Космический цветок](docs/media/bloom.gif)](docs/media/bloom.mp4) | [![Завтрак на голове](docs/media/stick-figure.gif)](docs/media/stick-figure.mp4) | [![Удар в объектив](docs/media/zach-d-films.gif)](docs/media/zach-d-films.mp4) |
-| **Космический цветок**<br>[MP4](docs/media/bloom.mp4) · [Сцена](examples/bloom) | **Завтрак на голове**<br>[MP4](docs/media/stick-figure.mp4) · [Сцена](examples/stick-figure) | **Удар в объектив**<br>[MP4](docs/media/zach-d-films.mp4) · [Сцена](examples/zach-d-films) |
-
-### Линии и данные
-
-| [dan-koe](skills/animation-reels/references/ru/dan-koe.md) | [minimalistic-graphics](skills/animation-reels/references/ru/minimalistic-graphics.md) | [graph](skills/animation-reels/references/ru/graph.md) |
-| :---: | :---: | :---: |
-| [![Метаморфоза](docs/media/dan-koe.gif)](docs/media/dan-koe.mp4) | [![Звёздный кит](docs/media/whale.gif)](docs/media/whale.mp4) | [![Набор высоты](docs/media/graph.gif)](docs/media/graph.mp4) |
-| **Метаморфоза**<br>[MP4](docs/media/dan-koe.mp4) · [Сцена](examples/dan-koe) | **Звёздный кит**<br>[MP4](docs/media/whale.mp4) · [Сцена](examples/whale) | **Набор высоты**<br>[MP4](docs/media/graph.mp4) · [Сцена](examples/graph) |
+| Стиль | Для чего подходит | Ролик со звуком · MP4 |
+| --- | --- | --- |
+| [ps2](skills/animation-reels/references/ru/ps2.md) | Ретропогоня | [Утиный дрифт](docs/media/ps2.mp4) · [GIF](docs/media/ps2.gif) · [Код](examples/ps2) |
+| [sims](skills/animation-reels/references/ru/sims.md) | Дом в разрезе | [Сонная дискотека](docs/media/sims.mp4) · [GIF](docs/media/sims.gif) · [Код](examples/sims) |
+| [roblox](skills/animation-reels/references/ru/roblox.md) | Комедия с блочными героями | [Воздушная почта](docs/media/airmail.mp4) · [GIF](docs/media/airmail.gif) · [Код](examples/airmail) |
+| [anthropic](skills/animation-reels/references/ru/anthropic.md) | Смена миров на одном горизонте | [За горизонт](docs/media/anthropic.mp4) · [GIF](docs/media/anthropic.gif) · [Код](examples/anthropic) |
+| [vox](skills/animation-reels/references/ru/vox.md) | Бумажный коллаж | [Бумажный вулкан](docs/media/vox.mp4) · [GIF](docs/media/vox.gif) · [Код](examples/vox) |
+| [low-poly](skills/animation-reels/references/ru/low-poly.md) | Полигональная 3D-сцена | [Полёт над каньоном](docs/media/low-poly.mp4) · [GIF](docs/media/low-poly.gif) · [Код](examples/low-poly) |
+| [minecraft](skills/animation-reels/references/ru/minecraft.md) | Постройка из блоков | [Маяк на закате](docs/media/beacon.mp4) · [GIF](docs/media/beacon.gif) · [Код](examples/beacon) |
+| [zach-d-films](skills/animation-reels/references/ru/zach-d-films.md) | 3D-история с диктором | [Удар в объектив](docs/media/zach-d-films.mp4) · [GIF](docs/media/zach-d-films.gif) · [Код](examples/zach-d-films) |
+| [kurzgesagt](skills/animation-reels/references/ru/kurzgesagt.md) | Векторная иллюстрация | [Космический цветок](docs/media/bloom.mp4) · [GIF](docs/media/bloom.gif) · [Код](examples/bloom) |
+| [dan-koe](skills/animation-reels/references/ru/dan-koe.md) | Ветвящийся узор | [Метаморфоза](docs/media/dan-koe.mp4) · [GIF](docs/media/dan-koe.gif) · [Код](examples/dan-koe) |
+| [stick-figure](skills/animation-reels/references/ru/stick-figure.md) | Рисованная история с диктором | [Завтрак на голове](docs/media/stick-figure.mp4) · [GIF](docs/media/stick-figure.gif) · [Код](examples/stick-figure) |
+| [map-route](skills/animation-reels/references/ru/map-route.md) | Маршрут по городу | [Ночная переправа](docs/media/map-route.mp4) · [GIF](docs/media/map-route.gif) · [Код](examples/map-route) |
+| [breakdown](skills/animation-reels/references/ru/breakdown.md) | Устройство в разборе | [Камера в разборе](docs/media/breakdown.mp4) · [GIF](docs/media/breakdown.gif) · [Код](examples/breakdown) |
+| [graph](skills/animation-reels/references/ru/graph.md) | График со счётчиком | [Набор высоты](docs/media/graph.mp4) · [GIF](docs/media/graph.gif) · [Код](examples/graph) |
+| [minimalistic-graphics](skills/animation-reels/references/ru/minimalistic-graphics.md) | Анимация линий и точек | [Звёздный кит](docs/media/whale.mp4) · [GIF](docs/media/whale.gif) · [Код](examples/whale) |
 
 ## Установка
 
@@ -76,19 +61,6 @@ $animation-reels Запусти scripts/setup.py из установленног
 > $animation-reels graph Покажи, сколько книг я прочитал с января по июнь. По месяцам у меня 2, 4, 3, 5, 6 и 8 книг. Подпиши месяцы по-русски и задержи итоговое число на секунду.
 
 Можно попросить показать несколько кадров перед рендером. Для нового сюжета Codex меняет действия, персонажей и реквизит в копии шаблона. Исходные шаблоны остаются для следующих проектов.
-
-## Стили
-
-| Стиль | Что можно сделать | Стиль | Что можно сделать |
-| --- | --- | --- | --- |
-| [roblox](skills/animation-reels/references/ru/roblox.md) | Комедию с блочными героями | [minecraft](skills/animation-reels/references/ru/minecraft.md) | Постройку из блоков |
-| [ps2](skills/animation-reels/references/ru/ps2.md) | Ретропогоню | [sims](skills/animation-reels/references/ru/sims.md) | Бытовую сцену в разрезе дома |
-| [low-poly](skills/animation-reels/references/ru/low-poly.md) | Историю с простыми 3D-моделями | [anthropic](skills/animation-reels/references/ru/anthropic.md) | Смену миров на общем горизонте |
-| [vox](skills/animation-reels/references/ru/vox.md) | Коллаж из бумаги и карт | [kurzgesagt](skills/animation-reels/references/ru/kurzgesagt.md) | Векторную иллюстрацию |
-| [dan-koe](skills/animation-reels/references/ru/dan-koe.md) | Ветвящийся узор | [minimalistic-graphics](skills/animation-reels/references/ru/minimalistic-graphics.md) | Анимацию линий и точек |
-| [graph](skills/animation-reels/references/ru/graph.md) | График со счётчиком | [map-route](skills/animation-reels/references/ru/map-route.md) | Маршрут по городу |
-| [breakdown](skills/animation-reels/references/ru/breakdown.md) | Разбор устройства по слоям | [stick-figure](skills/animation-reels/references/ru/stick-figure.md) | Рисованную историю с диктором |
-| [zach-d-films](skills/animation-reels/references/ru/zach-d-films.md) | 3D-ролик с озвучкой и движением персонажей | | |
 
 ## Как повторить примеры
 

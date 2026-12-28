@@ -1,47 +1,32 @@
 # Animation Reels for Codex
 
-**English** · [Русский](README.ru.md)　 | 　[Gallery](#gallery) · [Install](#install) · [Styles](#styles) · [Example source](examples) · [Skill](skills/animation-reels/SKILL.md)
+**English** · [Русский](README.ru.md)　 | 　[Styles](#styles) · [Install](#install) · [Example source](examples) · [Skill](skills/animation-reels/SKILL.md)
 
-One Codex skill for short 2D and 3D animations. Describe a shot in English or Russian, choose one of 15 styles, and get an MP4 rendered on your machine. The scene, timing and captions stay editable.
+Describe a scene in English or Russian. Codex animates it in one of 15 styles and renders an MP4 on your computer.
 
-## Gallery
+<a name="gallery"></a>
 
-Open a preview to watch the 1080 × 1920 MP4 with sound. Each style name links to its guide, and each Scene link opens the editable source. All 15 animations and their scores were created for this collection.
+![All 15 animation styles in one looping grid](docs/all-styles.gif)
 
-### Game-inspired stories
+## Styles
 
-| [roblox](skills/animation-reels/references/roblox.md) | [ps2](skills/animation-reels/references/ps2.md) | [sims](skills/animation-reels/references/sims.md) |
-| :---: | :---: | :---: |
-| [![Paper Airlift](docs/media/airmail.gif)](docs/media/airmail.mp4) | [![Duck Drift](docs/media/ps2.gif)](docs/media/ps2.mp4) | [![Disco Nap](docs/media/sims.gif)](docs/media/sims.mp4) |
-| **Paper Airlift**<br>[MP4](docs/media/airmail.mp4) · [Scene](examples/airmail) | **Duck Drift**<br>[MP4](docs/media/ps2.mp4) · [Scene](examples/ps2) | **Disco Nap**<br>[MP4](docs/media/sims.mp4) · [Scene](examples/sims) |
-
-### Worlds and landscapes
-
-| [minecraft](skills/animation-reels/references/minecraft.md) | [low-poly](skills/animation-reels/references/low-poly.md) | [anthropic](skills/animation-reels/references/anthropic.md) |
-| :---: | :---: | :---: |
-| [![Last Light](docs/media/beacon.gif)](docs/media/beacon.mp4) | [![Canyon Flight](docs/media/low-poly.gif)](docs/media/low-poly.mp4) | [![Beyond the Horizon](docs/media/anthropic.gif)](docs/media/anthropic.mp4) |
-| **Last Light**<br>[MP4](docs/media/beacon.mp4) · [Scene](examples/beacon) | **Canyon Flight**<br>[MP4](docs/media/low-poly.mp4) · [Scene](examples/low-poly) | **Beyond the Horizon**<br>[MP4](docs/media/anthropic.mp4) · [Scene](examples/anthropic) |
-
-### Maps and objects
-
-| [vox](skills/animation-reels/references/vox.md) | [map-route](skills/animation-reels/references/map-route.md) | [breakdown](skills/animation-reels/references/breakdown.md) |
-| :---: | :---: | :---: |
-| [![Paper Volcano](docs/media/vox.gif)](docs/media/vox.mp4) | [![Night Crossing](docs/media/map-route.gif)](docs/media/map-route.mp4) | [![Inside a Camera](docs/media/breakdown.gif)](docs/media/breakdown.mp4) |
-| **Paper Volcano**<br>[MP4](docs/media/vox.mp4) · [Scene](examples/vox) | **Night Crossing**<br>[MP4](docs/media/map-route.mp4) · [Scene](examples/map-route) | **Inside a Camera**<br>[MP4](docs/media/breakdown.mp4) · [Scene](examples/breakdown) |
-
-### Characters
-
-| [kurzgesagt](skills/animation-reels/references/kurzgesagt.md) | [stick-figure](skills/animation-reels/references/stick-figure.md) | [zach-d-films](skills/animation-reels/references/zach-d-films.md) |
-| :---: | :---: | :---: |
-| [![Cosmic Bloom](docs/media/bloom.gif)](docs/media/bloom.mp4) | [![Breakfast Hat](docs/media/stick-figure.gif)](docs/media/stick-figure.mp4) | [![Through the Lens](docs/media/zach-d-films.gif)](docs/media/zach-d-films.mp4) |
-| **Cosmic Bloom**<br>[MP4](docs/media/bloom.mp4) · [Scene](examples/bloom) | **Breakfast Hat**<br>[MP4](docs/media/stick-figure.mp4) · [Scene](examples/stick-figure) | **Through the Lens**<br>[MP4](docs/media/zach-d-films.mp4) · [Scene](examples/zach-d-films) |
-
-### Lines and data
-
-| [dan-koe](skills/animation-reels/references/dan-koe.md) | [minimalistic-graphics](skills/animation-reels/references/minimalistic-graphics.md) | [graph](skills/animation-reels/references/graph.md) |
-| :---: | :---: | :---: |
-| [![Metamorphosis](docs/media/dan-koe.gif)](docs/media/dan-koe.mp4) | [![Star Whale](docs/media/whale.en.gif)](docs/media/whale.en.mp4) | [![Elevation Profile](docs/media/graph.gif)](docs/media/graph.mp4) |
-| **Metamorphosis**<br>[MP4](docs/media/dan-koe.mp4) · [Scene](examples/dan-koe) | **Star Whale**<br>[MP4](docs/media/whale.en.mp4) · [Scene](examples/whale) | **Elevation Profile**<br>[MP4](docs/media/graph.mp4) · [Scene](examples/graph) |
+| Style | What it animates | Video with sound · MP4 |
+| --- | --- | --- |
+| [ps2](skills/animation-reels/references/ps2.md) | Retro driving scenes | [Duck Drift](docs/media/ps2.mp4) · [GIF](docs/media/ps2.gif) · [Code](examples/ps2) |
+| [sims](skills/animation-reels/references/sims.md) | Cutaway life simulation | [Disco Nap](docs/media/sims.mp4) · [GIF](docs/media/sims.gif) · [Code](examples/sims) |
+| [roblox](skills/animation-reels/references/roblox.md) | Block character comedy | [Paper Airlift](docs/media/airmail.mp4) · [GIF](docs/media/airmail.gif) · [Code](examples/airmail) |
+| [anthropic](skills/animation-reels/references/anthropic.md) | Match cuts on a horizon | [Beyond the Horizon](docs/media/anthropic.mp4) · [GIF](docs/media/anthropic.gif) · [Code](examples/anthropic) |
+| [vox](skills/animation-reels/references/vox.md) | Paper maps and collage | [Paper Volcano](docs/media/vox.mp4) · [GIF](docs/media/vox.gif) · [Code](examples/vox) |
+| [low-poly](skills/animation-reels/references/low-poly.md) | Low-poly stories | [Canyon Flight](docs/media/low-poly.mp4) · [GIF](docs/media/low-poly.gif) · [Code](examples/low-poly) |
+| [minecraft](skills/animation-reels/references/minecraft.md) | Voxel builds | [Last Light](docs/media/beacon.mp4) · [GIF](docs/media/beacon.gif) · [Code](examples/beacon) |
+| [zach-d-films](skills/animation-reels/references/zach-d-films.md) | Articulated 3D explainers | [Through the Lens](docs/media/zach-d-films.mp4) · [GIF](docs/media/zach-d-films.gif) · [Code](examples/zach-d-films) |
+| [kurzgesagt](skills/animation-reels/references/kurzgesagt.md) | Vector explainers | [Cosmic Bloom](docs/media/bloom.mp4) · [GIF](docs/media/bloom.gif) · [Code](examples/bloom) |
+| [dan-koe](skills/animation-reels/references/dan-koe.md) | Branching patterns | [Metamorphosis](docs/media/dan-koe.mp4) · [GIF](docs/media/dan-koe.gif) · [Code](examples/dan-koe) |
+| [stick-figure](skills/animation-reels/references/stick-figure.md) | Narrated 2D scenes | [Breakfast Hat](docs/media/stick-figure.mp4) · [GIF](docs/media/stick-figure.gif) · [Code](examples/stick-figure) |
+| [map-route](skills/animation-reels/references/map-route.md) | City routes | [Night Crossing](docs/media/map-route.mp4) · [GIF](docs/media/map-route.gif) · [Code](examples/map-route) |
+| [breakdown](skills/animation-reels/references/breakdown.md) | Exploded products | [Inside a Camera](docs/media/breakdown.mp4) · [GIF](docs/media/breakdown.gif) · [Code](examples/breakdown) |
+| [graph](skills/animation-reels/references/graph.md) | Charts and counters | [Elevation Profile](docs/media/graph.mp4) · [GIF](docs/media/graph.gif) · [Code](examples/graph) |
+| [minimalistic-graphics](skills/animation-reels/references/minimalistic-graphics.md) | Line and dot motion | [Star Whale](docs/media/whale.en.mp4) · [GIF](docs/media/whale.en.gif) · [Code](examples/whale) |
 
 ## Install
 
@@ -76,19 +61,6 @@ Setup installs the JS dependencies locally, finds Chrome or Edge, and can downlo
 > $animation-reels graph Animate the number of books I read from January to June using 2, 4, 3, 5, 6, 8. Use Russian month labels and keep the last value on screen for a second.
 
 You can ask for individual frames before rendering. For a new story Codex can replace the sample action, characters and props in a project copy. Keep the installed templates available for the next project.
-
-## Styles
-
-| Style | What it animates | Style | What it animates |
-| --- | --- | --- | --- |
-| [roblox](skills/animation-reels/references/roblox.md) | Block character comedy | [minecraft](skills/animation-reels/references/minecraft.md) | Voxel builds |
-| [ps2](skills/animation-reels/references/ps2.md) | Retro driving scenes | [sims](skills/animation-reels/references/sims.md) | Cutaway life simulation |
-| [low-poly](skills/animation-reels/references/low-poly.md) | Low-poly stories | [anthropic](skills/animation-reels/references/anthropic.md) | Match cuts on a horizon |
-| [vox](skills/animation-reels/references/vox.md) | Paper maps and collage | [kurzgesagt](skills/animation-reels/references/kurzgesagt.md) | Vector explainers |
-| [dan-koe](skills/animation-reels/references/dan-koe.md) | Branching patterns | [minimalistic-graphics](skills/animation-reels/references/minimalistic-graphics.md) | Line and dot motion |
-| [graph](skills/animation-reels/references/graph.md) | Charts and counters | [map-route](skills/animation-reels/references/map-route.md) | City routes |
-| [breakdown](skills/animation-reels/references/breakdown.md) | Exploded products | [stick-figure](skills/animation-reels/references/stick-figure.md) | Narrated 2D scenes |
-| [zach-d-films](skills/animation-reels/references/zach-d-films.md) | Articulated 3D explainers | | |
 
 ## Reproduce the demos
 
