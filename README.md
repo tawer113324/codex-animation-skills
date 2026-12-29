@@ -36,7 +36,11 @@ Ask Codex to install the skill from this folder.
 $skill-installer install https://github.com/tawer113324/codex-animation-skills/tree/main/skills/animation-reels
 ```
 
-You can also install from a checkout. You'll need Git, Python 3.9 or newer, Node.js 18 or newer, and npm. On systems with `python3`, use that command in place of `python`.
+The manual installer needs Python 3.9 or newer. The renderer also needs Node.js 18 or newer with npm. If your system uses `python3`, use it in place of `python`.
+
+**Without Git**, [download the ZIP](https://github.com/tawer113324/codex-animation-skills/archive/refs/heads/main.zip), extract it and open a terminal in the folder containing `install.py`. Run `python install.py`.
+
+**With Git**, run these commands to clone the repository and install the skill.
 
 ```sh
 git clone --depth 1 https://github.com/tawer113324/codex-animation-skills.git
@@ -46,7 +50,7 @@ python install.py
 
 The installer copies only the skill into `$CODEX_HOME/skills/animation-reels` (default `~/.codex/skills/animation-reels`). It preserves existing installations. Pass `--skills-dir PATH` to choose another parent folder.
 
-Restart Codex so it can discover the skill. For either installation method, ask it to set up the local renderer once.
+After installation, restart Codex so it can discover the skill. Ask it to set up the local renderer once.
 
 ```text
 $animation-reels Run scripts/setup.py from the installed skill, check WebGL2 and render a two-frame preview of a lighthouse being assembled.

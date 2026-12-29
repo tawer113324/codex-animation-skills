@@ -36,7 +36,11 @@
 $skill-installer установи https://github.com/tawer113324/codex-animation-skills/tree/main/skills/animation-reels
 ```
 
-Можно установить вручную. Понадобятся Git, Python 3.9 или новее, Node.js 18 или новее и npm. Если интерпретатор запускается командой `python3`, используйте её вместо `python`.
+Для ручной установки нужен Python 3.9 или новее, а для рендера ещё и Node.js 18 или новее с npm. Если интерпретатор запускается командой `python3`, используйте её вместо `python`.
+
+**Без Git** скачайте [ZIP-архив](https://github.com/tawer113324/codex-animation-skills/archive/refs/heads/main.zip), распакуйте его и откройте терминал в папке с файлом `install.py`. Выполните `python install.py`.
+
+**Если Git уже установлен**, выполните эти команды для загрузки репозитория и установки скилла.
 
 ```sh
 git clone --depth 1 https://github.com/tawer113324/codex-animation-skills.git
