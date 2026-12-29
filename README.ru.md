@@ -84,6 +84,8 @@ python skills/animation-reels/scripts/reel.py minimalistic-graphics examples/wha
 
 ## Авторы и лицензия
 
-В основе — [Claude Animation Skills Артёма Новитцкого](https://github.com/artemnovitckii/claude-animation-skills/tree/e225238a715e5533c0c8f1579eb159a2b849760a). Внутри скилла сохранены исходные шаблоны и учебные проекты. В адаптации для Codex они объединены в один скилл с запуском через Python, русскими и английскими руководствами, поддержкой кириллицы и новой подборкой роликов.
+[@tawer113324](https://github.com/tawer113324) адаптировал [Claude Animation Skills Артёма Новитцкого](https://github.com/artemnovitckii/claude-animation-skills/tree/e225238a715e5533c0c8f1579eb159a2b849760a) с помощью [OpenAI Codex](https://github.com/codex).
+
+Исходные шаблоны сцен и учебные проекты собраны в один скилл с запуском через Python. В нём появились русские и английские руководства, поддержка кириллицы и новая подборка роликов.
 
 [Лицензия MIT](LICENSE). Шрифты поставляются с собственными лицензиями. Для карты в коллаже использованы данные Natural Earth и NOAA ETOPO1.

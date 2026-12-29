@@ -82,6 +82,7 @@ for name in names:
         guide = docs / 'ru' if lang == 'README.ru.md' else docs
         assert f']({guide.relative_to(repo).as_posix()}/{name}.md)' in page, (lang, name)
         assert f'](docs/media/{stem}.mp4)' in page, (lang, name)
+        assert f'](docs/media/{stem}.gif)' in page, (lang, name)
         assert f'](examples/{title})' in page, (lang, name)
         with (media / (stem + '.mp4')).open('rb') as video:
             assert video.read(8)[4:] == b'ftyp', stem

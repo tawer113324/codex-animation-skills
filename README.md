@@ -84,6 +84,8 @@ Run `python tests/check.py` for offline checks of the bilingual guides, example 
 
 ## Credits
 
-Adapted for Codex from [Artem Novitckii’s Claude Animation Skills](https://github.com/artemnovitckii/claude-animation-skills/tree/e225238a715e5533c0c8f1579eb159a2b849760a). The original scene templates and engine examples remain part of the skill. This port combines them into one Codex skill with a Python entry point, bilingual guides, Cyrillic support and new showcases.
+[@tawer113324](https://github.com/tawer113324) adapted [Artem Novitckii’s Claude Animation Skills](https://github.com/artemnovitckii/claude-animation-skills/tree/e225238a715e5533c0c8f1579eb159a2b849760a) with help from [OpenAI Codex](https://github.com/codex).
+
+The port brings the original scene templates and engine examples together in one skill with a Python entry point, bilingual guides, Cyrillic support and new showcases.
 
 [MIT license](LICENSE) · Bundled fonts include their individual licenses. The collage map uses Natural Earth and NOAA ETOPO1 data.
