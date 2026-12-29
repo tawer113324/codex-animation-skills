@@ -80,10 +80,13 @@ for name in names:
     for lang, page in pages.items():
         stem = 'whale.en' if title == 'whale' and lang == 'README.md' else title
         guide = docs / 'ru' if lang == 'README.ru.md' else docs
-        assert f']({guide.relative_to(repo).as_posix()}/{name}.md)' in page, (lang, name)
-        assert f'](docs/media/{stem}.mp4)' in page, (lang, name)
-        assert f'](docs/media/{stem}.gif)' in page, (lang, name)
-        assert f'](examples/{title})' in page, (lang, name)
+        rows = [line for line in page.splitlines()
+                if re.match(rf'^\s*\|\s*\[{re.escape(name)}\]\(', line)]
+        assert len(rows) == 1, (lang, name, 'expected one style row', len(rows))
+        links = re.findall(r'\]\(([^)]+)\)', rows[0])
+        expected = [f'{guide.relative_to(repo).as_posix()}/{name}.md',
+                    f'docs/media/{stem}.mp4', f'docs/media/{stem}.gif', f'examples/{title}']
+        assert links == expected, (lang, name, links, expected)
         with (media / (stem + '.mp4')).open('rb') as video:
             assert video.read(8)[4:] == b'ftyp', stem
         with (media / (stem + '.gif')).open('rb') as gif:
